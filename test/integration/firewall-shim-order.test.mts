@@ -3,7 +3,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-import { safeDelete } from '@socketsecurity/lib-stable/fs/safe'
+import { safeDelete } from '@socketsecurity/lib/fs/safe'
 import { spawn } from '@socketsecurity/lib/process/spawn/child'
 import { afterEach, describe, expect, it } from 'vitest'
 
