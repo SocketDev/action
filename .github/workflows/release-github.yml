@@ -28,10 +28,22 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
+        shell: bash
+        env:
+          CHECKOUT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git config --local core.autocrlf false
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          auth="$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 | tr -d '\r\n')"
+          printf '::add-mask::%s\n' "$auth"
+          GIT_CONFIG_COUNT=1 \
+            GIT_CONFIG_KEY_0="http.$GITHUB_SERVER_URL/.extraheader" \
+            GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+            git fetch --quiet --tags origin \
+            '+refs/heads/*:refs/remotes/origin/*' "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
       - name: Resolve release tag
         id: tag
         shell: bash
@@ -67,25 +79,18 @@ jobs:
           else
             echo "Dry run: would create and publish GitHub Release $TAG."
           fi
-      - name: Mint release app token
-        id: app-token
-        if: ${{ github.event_name == 'push' || inputs.release }}
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ secrets.SOCKET_RELEASE_CLIENT_ID || vars.SOCKET_RELEASE_CLIENT_ID }}
-          private-key: ${{ secrets.SOCKET_RELEASE_APP_PRIVATE_KEY }}
-          repositories: ${{ github.event.repository.name }}
-          owner: ${{ github.repository_owner }}
-          permission-contents: write
-      - name: Create draft release
+      - name: Publish GitHub release
         if: ${{ github.event_name == 'push' || inputs.release }}
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          CLIENT_ID: ${{ secrets.SOCKET_RELEASE_CLIENT_ID || vars.SOCKET_RELEASE_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.SOCKET_RELEASE_APP_PRIVATE_KEY }}
           TAG: ${{ steps.tag.outputs.tag }}
-        run: gh release create "$TAG" --verify-tag --draft --title "$TAG" --notes "Release $TAG."
-      - name: Publish release
-        if: ${{ github.event_name == 'push' || inputs.release }}
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          TAG: ${{ steps.tag.outputs.tag }}
-        run: gh release edit "$TAG" --draft=false
+        run: |
+          set -euo pipefail
+          GH_TOKEN="$(node scripts/ci/mint-release-token.mjs)"
+          unset APP_PRIVATE_KEY CLIENT_ID
+          printf '::add-mask::%s\n' "$GH_TOKEN"
+          export GH_TOKEN
+          trap 'gh api --method DELETE /installation/token --silent || true' EXIT
+          gh release create "$TAG" --verify-tag --draft --title "$TAG" --notes "Release $TAG."
+          gh release edit "$TAG" --draft=false

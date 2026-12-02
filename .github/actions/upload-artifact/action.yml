@@ -1,0 +1,12 @@
+name: Upload workflow artifact
+description: Upload flat files through the GitHub Actions artifact runtime API.
+inputs:
+  name:
+    description: Artifact name.
+    required: true
+  path:
+    description: Directory containing flat regular files.
+    required: true
+runs:
+  using: node24
+  main: index.mjs
