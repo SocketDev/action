@@ -22473,7 +22473,7 @@ const FIREWALL_DISTRIBUTIONS = {
 * Release tag every checksum below was taken from, and the version the action
 * installs when `firewall-version` is left at its default.
 */
-const FIREWALL_VERSION = "v1.15.4";
+const FIREWALL_VERSION = "v1.16.1";
 /**
 * SHA256 of each `FIREWALL_VERSION` asset, per edition and per
 * `<platform>-<arch>`. The hashes are pinned in source rather than read from a
@@ -22483,20 +22483,20 @@ const FIREWALL_VERSION = "v1.15.4";
 */
 const FIREWALL_CHECKSUMS = {
 	enterprise: {
-		"darwin-arm64": "b243b85e68435d2fb5a9419a037bfbc70f37e9ea5ca5a6690276843779331772",
-		"darwin-x64": "4b3e686afca92029afe3d0d477c2755e0b50bcb9c3bb3c2df178940be380ca50",
-		"linux-arm64": "f044a48abfaf546b4d0877602043a905418daf7063e79fb8087760bba4d13c5e",
-		"linux-x64": "bcb8e0f0debec245a0cff6fed01ab2cb2c37c0d03a0be6c0b39164d60dd3a291",
-		"win32-arm64": "6804c7972da28638ad7abda9378c1cf59ba6e10d1c04294560de9c46c0b5d733",
-		"win32-x64": "a6b8b8909a95d92bf83521a6dce418d4c44189ff977854ef1fa1767361654a0b"
+		"darwin-arm64": "fd5e8189448a579ee1fc87540d3b396096af57fc1307ace96cf274430c8eb854",
+		"darwin-x64": "dee1720aaf9bb6f38231ea95d53a8b1cba4b41e18d61e83f2cbba3caf6204cd7",
+		"linux-arm64": "15883dc6a9b49db9c478014c5a507e71603fb616f03242db1764f78b1c124dc7",
+		"linux-x64": "2edbf26d4812f7bd22f198e5ff0ac9fd685af739124939d80d45e5090e95300e",
+		"win32-arm64": "a4791b33171cf6b4922c4dadf89db163c59066b954f97c1b5dca59fbb2735974",
+		"win32-x64": "6e4db7adb0d6813b7fe3f11b7c30cdab56a9b9fbbd059e1c354362dcb927fc9f"
 	},
 	free: {
-		"darwin-arm64": "1b705ea7c399727ee41aa93f63e0469d2c3787c50e1dd8842cb8ff5ceec9eb99",
-		"darwin-x64": "b19f96f0dd3ebc4ecc7111dbc43cc2b095f37bf759273c0bd9c0c4784ea24731",
-		"linux-arm64": "c8c80aa582829f24f5d633f2c3f2ccd0b070bbee80bf3b956e5e2a9880184e20",
-		"linux-x64": "cf9f55b8343e1ef6e6dcccdb09b99c70c0430a22ed7d0079286eccddeaf72670",
-		"win32-arm64": "16607f9c64055b8e0af918dc93a72a342ca8352f46e6e3f810d1a378a380a82a",
-		"win32-x64": "f8c94fc5e41d49c51d2fd013c2c169274df9c483fc763d8c82ff71c5579d3bb0"
+		"darwin-arm64": "13df606a3eb5ca277f4bd7edd59f68f030c401d305c35e7ebf4a49df9c46bd57",
+		"darwin-x64": "e3de70acf897947c34003b6bad2cb99096251a6d2b2be3c5b705d542f73e8c21",
+		"linux-arm64": "2e49fcb3246093983bb3468abf392d74f6883de6c40658842d84f4ffc8d42a4e",
+		"linux-x64": "302353af088475ef0aa85afaffe67ef42bd564c437208c92c6a753bc3c4c901d",
+		"win32-arm64": "a36e568b68ca29d72cb4dc12938501a5464923159aa13256ed49fc55ac18e6cd",
+		"win32-x64": "7dae7d5deea08c9324c6be447cf5ee308aeb2029cbde264b1aaa6db27a592251"
 	}
 };
 /**
