@@ -76,26 +76,11 @@ jobs:
           - os: windows-11-arm
             variant: baseline
     steps:
-      # The candidate is this checkout, used as `./`. A local composite cannot
-      # run before the repo exists, so the checkout is an inline fetch.
-      - name: 'Bootstrap checkout'
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SERVER_URL: ${{ github.server_url }}
-          REPOSITORY: ${{ github.repository }}
-          TRIGGER_REF: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          git init -q
-          git config --local advice.detachedHead false
-          git remote add origin "${SERVER_URL}/${REPOSITORY}"
-          AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0="http.${SERVER_URL}/.extraheader"
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
-          git fetch --no-tags --prune --depth 1 origin "${TRIGGER_REF}"
-          git checkout -q --detach FETCH_HEAD
+      # The candidate is this checkout, used as `./`.
+      - name: Checkout candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
       # The baseline is a second copy of the action at the requested ref, in
       # its own directory so `./` stays the candidate.
       - name: 'Fetch the baseline action'
@@ -177,7 +162,7 @@ jobs:
             echo "::group::run.log"; tail -40 run.log; echo "::endgroup::"
           fi
       - name: 'Upload the result'
-        uses: ./.github/actions/fleet/upload-artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: result-install-${{ matrix.os }}-${{ matrix.variant }}-${{ matrix.iteration }}
           path: results/
@@ -193,26 +178,12 @@ jobs:
       checks: read
       contents: read
     steps:
-      - name: 'Bootstrap checkout'
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SERVER_URL: ${{ github.server_url }}
-          REPOSITORY: ${{ github.repository }}
-          TRIGGER_REF: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          git init -q
-          git config --local advice.detachedHead false
-          git remote add origin "${SERVER_URL}/${REPOSITORY}"
-          AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0="http.${SERVER_URL}/.extraheader"
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
-          git fetch --no-tags --prune --depth 1 origin "${TRIGGER_REF}"
-          git checkout -q --detach FETCH_HEAD
+      - name: Checkout candidate
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
       - name: 'Download the results'
-        uses: ./.github/actions/fleet/download-artifact
+        uses: actions/download-artifact@634f93cb2916e3fdff678855e20b31f3eaf4d6bb # v4.3.0
         with:
           path: results
       - name: 'Write the flake table'

@@ -27,24 +27,10 @@ jobs:
         # passes with the mirror fallback in the checked-out action.
         blocked: [github, mirror]
     steps:
-      - name: 'Bootstrap checkout'
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SERVER_URL: ${{ github.server_url }}
-          REPOSITORY: ${{ github.repository }}
-          TRIGGER_REF: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          git init -q
-          git config --local advice.detachedHead false
-          git remote add origin "${SERVER_URL}/${REPOSITORY}"
-          AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0="http.${SERVER_URL}/.extraheader"
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
-          git fetch --no-tags --prune --depth 1 origin "${TRIGGER_REF}"
-          git checkout -q --detach FETCH_HEAD
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
       - name: 'Block the origin in the hosts file'
         shell: bash
         env:
