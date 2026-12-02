@@ -183,7 +183,7 @@ jobs:
         with:
           persist-credentials: false
       - name: 'Download the results'
-        uses: actions/download-artifact@634f93cb2916e3fdff678855e20b31f3eaf4d6bb # v4.3.0
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: results
       - name: 'Write the flake table'
