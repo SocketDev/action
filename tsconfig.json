@@ -14,6 +14,7 @@
     ".config/**/*.mts",
     "scripts/**/*.mts",
     "src/**/*.js",
-    "test/**/*.mts"
+    "test/**/*.mts",
+    "test/.github/workflows/*.test.mts"
   ]
 }
