@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { safeDelete } from '@socketsecurity/lib-stable/fs/safe'
+import { safeDelete } from '@socketsecurity/lib/fs/safe'
 import { spawnSync } from '@socketsecurity/lib/process/spawn/child'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -175,7 +175,7 @@ describe.skipIf(process.platform === 'win32')('firewall setup order', () => {
   )
 
   it.each(['free', 'enterprise'])(
-    'rejects a later runtime shadowing %s firewall setup even without a summary',
+    'fails when later runtime setup shadows %s firewall shims',
     async edition => {
       const originalDir = path.join(fixtureRoot, 'original-runtime')
       writeExecutable(

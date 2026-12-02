@@ -1,5 +1,6 @@
 import crypto from 'node:crypto'
-import { promises as fs } from 'node:fs'
+import { existsSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { setTimeout } from 'node:timers/promises'
 
@@ -36,7 +37,7 @@ export const FIREWALL_DISTRIBUTIONS = {
  * Release tag every checksum below was taken from, and the version the action
  * installs when `firewall-version` is left at its default.
  */
-export const FIREWALL_VERSION = 'v1.15.3'
+export const FIREWALL_VERSION = 'v1.15.4'
 
 /**
  * SHA256 of each `FIREWALL_VERSION` asset, per edition and per
@@ -48,31 +49,31 @@ export const FIREWALL_VERSION = 'v1.15.3'
 export const FIREWALL_CHECKSUMS = {
   enterprise: {
     'darwin-arm64':
-      'dee9d3179ce1cc6e8cf469c1e446af02ba7a47172cf13220b1808bbd7a524605',
+      'b243b85e68435d2fb5a9419a037bfbc70f37e9ea5ca5a6690276843779331772',
     'darwin-x64':
-      '873bf3ad2bdd012793a9801860fd3a26a5536353b783f6bce7b807002e3c7789',
+      '4b3e686afca92029afe3d0d477c2755e0b50bcb9c3bb3c2df178940be380ca50',
     'linux-arm64':
-      'aba4f4fba0d6775496f10c383d290518db1984bba5cf4378540878ac08752973',
+      'f044a48abfaf546b4d0877602043a905418daf7063e79fb8087760bba4d13c5e',
     'linux-x64':
-      '165aab86a749d3a249c5572ff693548017f98c6ee8a8df51f41804c542decf70',
+      'bcb8e0f0debec245a0cff6fed01ab2cb2c37c0d03a0be6c0b39164d60dd3a291',
     'win32-arm64':
-      '261d58f5caa8d4afd1e7a5159249d28b73bcd817f7ed6ffb812d0b1cf7258fe1',
+      '6804c7972da28638ad7abda9378c1cf59ba6e10d1c04294560de9c46c0b5d733',
     'win32-x64':
-      'cbbd2a50e3ced2ec1f32491542d979ec0e906142c3e13f0be7aa6355b6bd0388',
+      'a6b8b8909a95d92bf83521a6dce418d4c44189ff977854ef1fa1767361654a0b',
   },
   free: {
     'darwin-arm64':
-      '284e68467dc017ac6a8c17bdfd6e883cdf6b3195d14c263610a2eb03ae1bfdc0',
+      '1b705ea7c399727ee41aa93f63e0469d2c3787c50e1dd8842cb8ff5ceec9eb99',
     'darwin-x64':
-      'c68d15da47b870f557e148669e009e5ba0af386c4df6ec1ad88be05a418d207e',
+      'b19f96f0dd3ebc4ecc7111dbc43cc2b095f37bf759273c0bd9c0c4784ea24731',
     'linux-arm64':
-      'd10a203a91aea18d527e24f32f9164e9d322c96ca57749e2ab535fa3791b0455',
+      'c8c80aa582829f24f5d633f2c3f2ccd0b070bbee80bf3b956e5e2a9880184e20',
     'linux-x64':
-      '2aca7b45150bebd7343e977fb82f387ffe143f5bc03e557741daeb51f5ee27b4',
+      'cf9f55b8343e1ef6e6dcccdb09b99c70c0430a22ed7d0079286eccddeaf72670',
     'win32-arm64':
-      '521d1021ac82562978dc871f47d584c8f4c41c71c6c5e456ef6389429fef5457',
+      '16607f9c64055b8e0af918dc93a72a342ca8352f46e6e3f810d1a378a380a82a',
     'win32-x64':
-      'f097b51e8ffb3d4d5313d84a371b20f18e4e2f830cc44b71165468161d9affc2',
+      'f8c94fc5e41d49c51d2fd013c2c169274df9c483fc763d8c82ff71c5579d3bb0',
   },
 }
 
@@ -88,9 +89,29 @@ export const FIREWALL_CHECKSUMS = {
 export const DOWNLOAD_RETRY_DELAYS_SECONDS = [30, 60]
 
 /**
+ * Socket-owned mirror of the sfw-free release binaries, relayed by
+ * firewall-download-server in depscan. Free edition only: the enterprise
+ * repository is private and not mirrored.
+ */
+export const FIREWALL_FREE_MIRROR_BASE_URL =
+  'https://install.socket.dev/firewall/dl'
+
+/**
  * Name the firewall binary is cached and executed under.
  */
 export const FIREWALL_EXEC_NAME = 'sfw'
+
+/**
+ * File name the binary is cached under. Windows gets the `.exe` suffix: the
+ * `.cmd` shims run the binary through cmd.exe, which does not execute a
+ * suffix-less file, and neither does PowerShell. Bash on a Windows runner
+ * does, which is why `sfw npm install` typed in a workflow worked while every
+ * shimmed `npm install`, and every `sfw` call that reached a shim, failed.
+ */
+export const FIREWALL_EXEC_FILE =
+  process.platform === 'win32'
+    ? `${FIREWALL_EXEC_NAME}.exe`
+    : FIREWALL_EXEC_NAME
 
 /**
  * Downloads firewall binary if not in cache, checks it against the hash pinned
@@ -147,25 +168,32 @@ export async function downloadFirewall({ edition = 'free', ...inputs }) {
     process.arch,
   ]
 
-  // construct the download url
-  const url = `https://github.com/SocketDev/${repo}/releases/download/${versionToDownload}/${nameDownload}`
+  // Randomize the download order so regular traffic keeps the mirror cache
+  // warm for GitHub release-asset outages.
+  const origins = firewallDownloadUrls(
+    edition,
+    repo,
+    versionToDownload,
+    nameDownload,
+  )
+  const urls = shuffledIndexes(origins.length).map(i => origins[i])
 
   let pathCache
 
   // find previous cache entry
   if (inputs.useCache) {
-    pathCache = find(...cacheOptions)
+    pathCache = findCachedFirewall(cacheOptions)
   }
 
   // no cache, download new
   if (!pathCache) {
-    debug(`downloading Socket Firewall binary from: ${url}`)
+    debug(`downloading Socket Firewall binary from: ${urls.join(', ')}`)
 
     let pathDownload
 
     try {
       // download it
-      pathDownload = await downloadToolWithRetry(url)
+      pathDownload = await downloadToolWithRetry(urls)
     } catch (error) {
       throw new Error(
         `Failed to download Socket Firewall binary: ${errorMessage(error)}`,
@@ -180,7 +208,7 @@ export async function downloadFirewall({ edition = 'free', ...inputs }) {
       // cache it
       pathCache = await cacheFile(
         pathDownload,
-        FIREWALL_EXEC_NAME,
+        FIREWALL_EXEC_FILE,
         ...cacheOptions,
       )
     } catch (error) {
@@ -190,7 +218,7 @@ export async function downloadFirewall({ edition = 'free', ...inputs }) {
     }
   }
 
-  const pathBinary = path.join(pathCache, FIREWALL_EXEC_NAME)
+  const pathBinary = path.join(pathCache, FIREWALL_EXEC_FILE)
 
   // make executable on Unix systems
   if (process.platform !== 'win32') {
@@ -228,41 +256,113 @@ export async function downloadFirewall({ edition = 'free', ...inputs }) {
 }
 
 /**
- * `downloadTool` with attempts layered on top of its own. The last error is
- * rethrown untouched so the caller still reports the real cause.
+ * `downloadTool` with attempts layered on top of its own, across equivalent
+ * origins. Every origin gets the whole delay table to itself: a round tries
+ * each origin still in play, and a round that leaves none of them succeeding
+ * sits out the next delay before going again. An origin that fails with an
+ * error a retry cannot change (a 404) drops out of later rounds, so a mirror
+ * that lacks the asset cannot use up the retries GitHub needs to ride out a
+ * 504. The error rethrown is the last transient one when there was one, since
+ * that is the outage worth reporting; otherwise the last error seen.
  *
- * @param {string} url Asset to download.
+ * @param {string[]} urls Equivalent origins for the same asset, in the order
+ *   to try them.
  *
  * @returns {Promise<string>} Path the asset was downloaded to.
  */
-export async function downloadToolWithRetry(url) {
+export async function downloadToolWithRetry(urls) {
+  let alive = urls
   let lastError
+  let lastRetryableError
 
-  for (
-    let attempt = 0;
-    attempt <= DOWNLOAD_RETRY_DELAYS_SECONDS.length;
-    attempt += 1
-  ) {
-    try {
-      return await downloadTool(url)
-    } catch (error) {
-      lastError = error
+  for (let round = 0; ; round += 1) {
+    const stillAlive = []
 
-      const seconds = DOWNLOAD_RETRY_DELAYS_SECONDS[attempt]
+    for (const url of alive) {
+      try {
+        return await downloadTool(url)
+      } catch (error) {
+        lastError = error
 
-      if (seconds === undefined || !isRetryableDownloadError(error)) {
-        break
+        if (isRetryableDownloadError(error)) {
+          lastRetryableError = error
+          stillAlive.push(url)
+          warning(
+            `Socket Firewall binary download from ${url} failed (attempt ${round + 1} of ${DOWNLOAD_RETRY_DELAYS_SECONDS.length + 1}): ${errorMessage(error)}.`,
+          )
+        } else {
+          warning(
+            `Socket Firewall binary download from ${url} failed: ${errorMessage(error)}. Not retrying this origin.`,
+          )
+        }
       }
-
-      warning(
-        `Socket Firewall binary download failed (attempt ${attempt + 1} of ${DOWNLOAD_RETRY_DELAYS_SECONDS.length + 1}): ${errorMessage(error)}. Retrying in ${seconds}s.`,
-      )
-
-      await setTimeout(seconds * 1000)
     }
+
+    const seconds = DOWNLOAD_RETRY_DELAYS_SECONDS[round]
+
+    if (stillAlive.length === 0 || seconds === undefined) {
+      throw lastRetryableError ?? lastError
+    }
+
+    warning(`Retrying ${stillAlive.join(', ')} in ${seconds}s.`)
+    await setTimeout(seconds * 1000)
+    alive = stillAlive
+  }
+}
+
+/**
+ * Directory an earlier job cached the binary in, or undefined when there is
+ * none this version can use. `find` only checks that the version directory
+ * and its `.complete` marker exist. Action versions before this one cached the
+ * Windows binary as `sfw`, without the suffix the shims need, so a runner that
+ * keeps its tool cache can hold an entry that lacks the file this version
+ * runs. That entry counts as a miss and the fresh download replaces it.
+ *
+ * @param {string[]} cacheOptions Tool name, version and arch, as passed to
+ *   `find` and `cacheFile`.
+ *
+ * @returns {string | undefined} Cache directory holding
+ *   `FIREWALL_EXEC_FILE`, if there is one.
+ */
+export function findCachedFirewall(cacheOptions) {
+  const pathCache = find(...cacheOptions)
+
+  if (!pathCache) {
+    return undefined
   }
 
-  throw lastError
+  if (!existsSync(path.join(pathCache, FIREWALL_EXEC_FILE))) {
+    debug(
+      `cache entry ${pathCache} has no ${FIREWALL_EXEC_FILE}, downloading again`,
+    )
+    return undefined
+  }
+
+  return pathCache
+}
+/**
+ * Equivalent origins to download one release asset from. GitHub release
+ * assets come first; the free edition is also mirrored on Socket-owned
+ * infrastructure. The enterprise repository is private and not mirrored, so it
+ * stays GitHub-only. Callers decide the order to try them in.
+ *
+ * @param {string} edition Firewall edition being installed.
+ * @param {string} repo GitHub repository the release lives in.
+ * @param {string} version Release tag to download.
+ * @param {string} asset Release asset name.
+ *
+ * @returns {string[]} Download URLs, GitHub first.
+ */
+export function firewallDownloadUrls(edition, repo, version, asset) {
+  const urls = [
+    `https://github.com/SocketDev/${repo}/releases/download/${version}/${asset}`,
+  ]
+
+  if (edition === 'free') {
+    urls.push(`${FIREWALL_FREE_MIRROR_BASE_URL}/${version}/${asset}`)
+  }
+
+  return urls
 }
 
 export function firewallReleaseVersion(requestedVersion) {
@@ -289,7 +389,7 @@ export function firewallReleaseVersion(requestedVersion) {
  */
 export async function getFileChecksum(filePath) {
   const hash = crypto.createHash('sha256')
-  hash.update(await fs.readFile(filePath))
+  hash.update(await readFile(filePath))
   return hash.digest('hex')
 }
 
@@ -313,6 +413,26 @@ export function isRetryableDownloadError(error) {
   }
 
   return status >= 500 || status === 408 || status === 429
+}
+
+/**
+ * A random permutation of `0 .. length - 1` (Fisher-Yates), for callers that
+ * need to try equivalent options in an unbiased order.
+ *
+ * @param {number} length How many indexes to permute.
+ * @param {() => number} random Injectable for tests.
+ *
+ * @returns {number[]} Every index once, in random order.
+ */
+export function shuffledIndexes(length, random = Math.random) {
+  const order = Array.from({ length }, (_, i) => i)
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    const swap = order[i]
+    order[i] = order[j]
+    order[j] = swap
+  }
+  return order
 }
 
 /**

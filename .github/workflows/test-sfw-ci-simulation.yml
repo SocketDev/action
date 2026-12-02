@@ -76,26 +76,11 @@ jobs:
           - os: windows-11-arm
             variant: baseline
     steps:
-      # The candidate is this checkout, used as `./`. A local composite cannot
-      # run before the repo exists, so the checkout is an inline fetch.
-      - name: 'Bootstrap checkout'
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SERVER_URL: ${{ github.server_url }}
-          REPOSITORY: ${{ github.repository }}
-          TRIGGER_REF: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          git init -q
-          git config --local advice.detachedHead false
-          git remote add origin "${SERVER_URL}/${REPOSITORY}"
-          AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0="http.${SERVER_URL}/.extraheader"
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
-          git fetch --no-tags --prune --depth 1 origin "${TRIGGER_REF}"
-          git checkout -q --detach FETCH_HEAD
+      # The candidate is this checkout, used as `./`.
+      - name: Checkout candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # The baseline is a second copy of the action at the requested ref, in
       # its own directory so `./` stays the candidate.
       - name: 'Fetch the baseline action'
@@ -184,26 +169,7 @@ jobs:
     permissions:
       actions: read
       checks: read
-      contents: read
     steps:
-      - name: 'Bootstrap checkout'
-        shell: bash
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          SERVER_URL: ${{ github.server_url }}
-          REPOSITORY: ${{ github.repository }}
-          TRIGGER_REF: ${{ github.sha }}
-        run: |
-          set -euo pipefail
-          git init -q
-          git config --local advice.detachedHead false
-          git remote add origin "${SERVER_URL}/${REPOSITORY}"
-          AUTH_B64="$(printf 'x-access-token:%s' "${GITHUB_TOKEN}" | base64 | tr -d '\n')"
-          export GIT_CONFIG_COUNT=1
-          export GIT_CONFIG_KEY_0="http.${SERVER_URL}/.extraheader"
-          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic ${AUTH_B64}"
-          git fetch --no-tags --prune --depth 1 origin "${TRIGGER_REF}"
-          git checkout -q --detach FETCH_HEAD
       - name: 'Collect the results from the install jobs'
         shell: bash
         env:

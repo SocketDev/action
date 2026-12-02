@@ -7,7 +7,7 @@ import { constants, promises } from "fs";
 import * as path$1 from "path";
 import path from "node:path";
 
-var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
+var __commonJSMin$1 = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
 var __require = /* #__PURE__ */ (() => createRequire(import.meta.url))();
 
 /**
@@ -471,6 +471,14 @@ function error(message, properties = {}) {
 	issueCommand("error", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
 }
 /**
+* Adds a warning issue
+* @param message warning issue message. Errors will be converted to string via toString()
+* @param properties optional properties to add to the annotation.
+*/
+function warning(message, properties = {}) {
+	issueCommand("warning", toCommandProperties(properties), message instanceof Error ? message.toString() : message);
+}
+/**
 * Writes info to log with console.log.
 * @param message info message
 */
@@ -487,19 +495,19 @@ function getState(name) {
 	return process.env[`STATE_${name}`] || "";
 }
 
-var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_dist = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod), cb = null), mod.exports);
 	let node_module = __require("node:module");
-	var require_purl = /* @__PURE__ */ __commonJSMin(((exports$1) => {
-		Object.defineProperty(exports$1, Symbol.toStringTag, { value: "Module" });
-		exports$1.PURL_Type = {
+	var require_purl = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		exports.PURL_Type = {
 			ALPM: "alpm",
 			APK: "apk",
 			BITBUCKET: "bitbucket",
-			COCOAPODS: "cocoapods",
 			CARGO: "cargo",
 			CHROME: "chrome",
+			COCOAPODS: "cocoapods",
 			COMPOSER: "composer",
 			CONAN: "conan",
 			CONDA: "conda",
@@ -528,8 +536,8 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			VSCODE: "vscode"
 		};
 	}));
-	var require_error = /* @__PURE__ */ __commonJSMin(((exports$2) => {
-		Object.defineProperty(exports$2, Symbol.toStringTag, { value: "Module" });
+	var require_error = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		/**
 		* @file Safe references to `Error` and its subclass constructors, plus V8's
 		*   stack-trace API. `Error.isError` is ES2025; `captureStackTrace` /
@@ -560,21 +568,21 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			return Error.stackTraceLimit;
 			/* c8 ignore stop */
 		}
-		exports$2.AggregateErrorCtor = AggregateErrorCtor;
-		exports$2.ErrorCaptureStackTrace = ErrorCaptureStackTrace;
-		exports$2.ErrorCtor = ErrorCtor;
-		exports$2.ErrorIsError = ErrorIsError;
-		exports$2.ErrorPrepareStackTrace = ErrorPrepareStackTrace;
-		exports$2.ErrorStackTraceLimit = ErrorStackTraceLimit;
-		exports$2.EvalErrorCtor = EvalErrorCtor;
-		exports$2.RangeErrorCtor = RangeErrorCtor;
-		exports$2.ReferenceErrorCtor = ReferenceErrorCtor;
-		exports$2.SyntaxErrorCtor = SyntaxErrorCtor;
-		exports$2.TypeErrorCtor = TypeErrorCtor;
-		exports$2.URIErrorCtor = URIErrorCtor;
+		exports.AggregateErrorCtor = AggregateErrorCtor;
+		exports.ErrorCaptureStackTrace = ErrorCaptureStackTrace;
+		exports.ErrorCtor = ErrorCtor;
+		exports.ErrorIsError = ErrorIsError;
+		exports.ErrorPrepareStackTrace = ErrorPrepareStackTrace;
+		exports.ErrorStackTraceLimit = ErrorStackTraceLimit;
+		exports.EvalErrorCtor = EvalErrorCtor;
+		exports.RangeErrorCtor = RangeErrorCtor;
+		exports.ReferenceErrorCtor = ReferenceErrorCtor;
+		exports.SyntaxErrorCtor = SyntaxErrorCtor;
+		exports.TypeErrorCtor = TypeErrorCtor;
+		exports.URIErrorCtor = URIErrorCtor;
 	}));
-	var require_runtime$1 = /* @__PURE__ */ __commonJSMin(((exports$3) => {
-		Object.defineProperty(exports$3, Symbol.toStringTag, { value: "Module" });
+	var require_runtime = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		/**
 		* @file Runtime environment detection constants. All checks use only
 		*   `typeof`-safe global probes so this module is safe to import in browser,
@@ -591,19 +599,19 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		* Note: Chrome extensions have `window` in popup contexts but not in service
 		* workers — check `IS_SERVICE_WORKER` for that case.
 		*/
-		const IS_BROWSER = typeof window !== "undefined" && typeof document !== "undefined";
+		const IS_BROWSER = typeof globalThis !== "undefined" && "window" in globalThis && typeof globalThis.window !== "undefined" && "document" in globalThis && typeof globalThis.document !== "undefined";
 		/**
 		* True when running inside a Web Worker / Chrome MV3 service worker. `self` is
 		* defined without `window` in worker contexts.
 		*/
-		const IS_WORKER = typeof self !== "undefined" && typeof window === "undefined" && typeof document === "undefined";
-		exports$3.IS_BROWSER = IS_BROWSER;
-		exports$3.IS_NODE = IS_NODE;
-		exports$3.IS_WORKER = IS_WORKER;
+		const IS_WORKER = "self" in globalThis && typeof globalThis.self !== "undefined" && !("window" in globalThis) && !("document" in globalThis);
+		exports.IS_BROWSER = IS_BROWSER;
+		exports.IS_NODE = IS_NODE;
+		exports.IS_WORKER = IS_WORKER;
 	}));
-	var require_module$1 = /* @__PURE__ */ __commonJSMin(((exports$4) => {
-		Object.defineProperty(exports$4, Symbol.toStringTag, { value: "Module" });
-		const require_constants_runtime = require_runtime$1();
+	var require_module = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_constants_runtime = require_runtime();
 		let module$1 = __require("module");
 		/**
 		* @file Accessors for `node:module` that work across runtimes. Ambient
@@ -706,16 +714,16 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			const req = bindRequire(fromUrl);
 			if (req) return req(specifier);
 		}
-		exports$4.bindRequire = bindRequire;
-		exports$4.getNodeModule = getNodeModule;
-		exports$4.getRequire = getRequire;
-		exports$4.isNodeBuiltin = isNodeBuiltin;
-		exports$4.requireBuiltin = requireBuiltin;
-		exports$4.requireFrom = requireFrom;
+		exports.bindRequire = bindRequire;
+		exports.getNodeModule = getNodeModule;
+		exports.getRequire = getRequire;
+		exports.isNodeBuiltin = isNodeBuiltin;
+		exports.requireBuiltin = requireBuiltin;
+		exports.requireFrom = requireFrom;
 	}));
-	var require_detect$1 = /* @__PURE__ */ __commonJSMin(((exports$5) => {
-		Object.defineProperty(exports$5, Symbol.toStringTag, { value: "Module" });
-		const require_node_module = require_module$1();
+	var require_detect = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_node_module = require_module();
 		/**
 		* @file Smol detection + lazy-loader for `node:smol-util`. Two
 		*   responsibilities:
@@ -726,12 +734,14 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		*      registers any `node:smol-*` builtins.
 		*   2. `getSmolUtil()` — lazy-loader for the `node:smol-util` binding, which
 		*      provides native `uncurryThis` and `applyBind` (single V8 dispatch via
-		*      `args.Data()` + `v8::Function::Call`, skipping the BoundFunction adapter
-		*      + `Function.prototype.call` trampoline that the JS form
-		*      `bind.bind(call)(fn)` hits twice per invocation). ~2x faster on hot
-		*      uncurried-call sites. `getSmolUtil()` returns `undefined` on stock Node
-		*      + non-Node runtimes. Result is cached across calls; the lazy-loader
-		*      follows the same shape as `src/node/fs.ts` etc.
+		*      `args.Data()` + `v8::Function::Call`, skipping the BoundFunction
+		*      adapter
+		*
+		*   - `Function.prototype.call` trampoline that the JS form `bind.bind(call)(fn)`
+		*     hits twice per invocation). ~2x faster on hot uncurried-call sites.
+		*     `getSmolUtil()` returns `undefined` on stock Node
+		*   - non-Node runtimes. Result is cached across calls; the lazy-loader follows
+		*     the same shape as `src/node/fs.ts` etc.
 		*
 		* @see https://github.com/SocketDev/socket-btm — socket-btm builds
 		*   the smol binary that exposes the `node:smol-util` binding.
@@ -769,7 +779,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		*
 		* @example
 		*   ;```ts
-		*   import { isSmol } from '@socketsecurity/lib/smol/detect'
+		*   import { isSmol } from '@socketsecurity/lib/exe/smol/detect'
 		*
 		*   if (isSmol()) {
 		*     // running on the smol binary; native fast paths available
@@ -780,11 +790,11 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (isSmolCache === void 0) isSmolCache = require_node_module.isNodeBuiltin("node:smol-util");
 			return isSmolCache;
 		}
-		exports$5.getSmolUtil = getSmolUtil;
-		exports$5.isSmol = isSmol;
+		exports.getSmolUtil = getSmolUtil;
+		exports.isSmol = isSmol;
 	}));
-	var require_uncurry$1 = /* @__PURE__ */ __commonJSMin(((exports$6) => {
-		Object.defineProperty(exports$6, Symbol.toStringTag, { value: "Module" });
+	var require_uncurry = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		/**
 		* @file `uncurryThis` and the cluster of helpers built atop it. Mirrors
 		*   Node.js's internal/per_context/primordials.js. Every other primordials leaf
@@ -796,7 +806,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		*   or `Reflect` here. tsgo has a bug that mis-transpiles destructured exports.
 		*   See: https://github.com/SocketDev/socket-packageurl-js/issues/3.
 		*/
-		const smolUtil = require_detect$1().getSmolUtil();
+		const smolUtil = require_detect().getSmolUtil();
 		const { apply, bind, call } = Function.prototype;
 		const uncurryThis = smolUtil?.uncurryThis ?? bind.bind(call);
 		const applyBind = smolUtil?.applyBind ?? bind.bind(apply);
@@ -820,15 +830,94 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 				return;
 			}
 		});
-		exports$6.applyBind = applyBind;
-		exports$6.applySafe = applySafe;
-		exports$6.bindCall = bindCall;
-		exports$6.uncurryThis = uncurryThis;
-		exports$6.weakRefSafe = weakRefSafe;
+		exports.applyBind = applyBind;
+		exports.applySafe = applySafe;
+		exports.bindCall = bindCall;
+		exports.uncurryThis = uncurryThis;
+		exports.weakRefSafe = weakRefSafe;
 	}));
-	var require_map_set = /* @__PURE__ */ __commonJSMin(((exports$7) => {
-		Object.defineProperty(exports$7, Symbol.toStringTag, { value: "Module" });
-		const require_primordials_uncurry = require_uncurry$1();
+	var require_object = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_uncurry = require_uncurry();
+		/**
+		* @file Safe references to `Object` static methods and prototype methods. Annex
+		*   B legacy accessor methods (`__defineGetter__`, `__lookupGetter__`, etc.)
+		*   are exposed alongside the canonical static methods — implementations exist
+		*   in V8, SpiderMonkey, and JavaScriptCore even though the spec calls them
+		*   "normative optional".
+		*/
+		const ObjectCtor = Object;
+		const ObjectAssign = Object.assign;
+		const ObjectCreate = Object.create;
+		const ObjectDefineProperties = Object.defineProperties;
+		const ObjectDefineProperty = Object.defineProperty;
+		const ObjectEntries = Object.entries;
+		const ObjectFreeze = Object.freeze;
+		const ObjectFromEntries = Object.fromEntries;
+		const ObjectGetOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+		const ObjectGetOwnPropertyDescriptors = Object.getOwnPropertyDescriptors;
+		const ObjectGetOwnPropertyNames = Object.getOwnPropertyNames;
+		const ObjectGetOwnPropertySymbols = Object.getOwnPropertySymbols;
+		const ObjectGetPrototypeOf = Object.getPrototypeOf;
+		const ObjectHasOwn = Object.hasOwn;
+		const ObjectIs = Object.is;
+		const ObjectIsExtensible = Object.isExtensible;
+		const ObjectIsFrozen = Object.isFrozen;
+		const ObjectIsSealed = Object.isSealed;
+		const ObjectKeys = Object.keys;
+		const ObjectPreventExtensions = Object.preventExtensions;
+		const ObjectSeal = Object.seal;
+		const ObjectSetPrototypeOf = Object.setPrototypeOf;
+		const ObjectValues = Object.values;
+		const ObjectPrototype = Object.prototype;
+		const ObjectPrototypeHasOwnProperty = require_primordials_uncurry.uncurryThis(Object.prototype.hasOwnProperty);
+		const ObjectPrototypeIsPrototypeOf = require_primordials_uncurry.uncurryThis(Object.prototype.isPrototypeOf);
+		const ObjectPrototypePropertyIsEnumerable = require_primordials_uncurry.uncurryThis(Object.prototype.propertyIsEnumerable);
+		const ObjectPrototypeToString = require_primordials_uncurry.uncurryThis(Object.prototype.toString);
+		const ObjectPrototypeValueOf = require_primordials_uncurry.uncurryThis(Object.prototype.valueOf);
+		const objectProto = Object.prototype;
+		const ObjectPrototypeDefineGetter = require_primordials_uncurry.uncurryThis(objectProto.__defineGetter__);
+		const ObjectPrototypeDefineSetter = require_primordials_uncurry.uncurryThis(objectProto.__defineSetter__);
+		const ObjectPrototypeLookupGetter = require_primordials_uncurry.uncurryThis(objectProto.__lookupGetter__);
+		const ObjectPrototypeLookupSetter = require_primordials_uncurry.uncurryThis(objectProto.__lookupSetter__);
+		exports.ObjectAssign = ObjectAssign;
+		exports.ObjectCreate = ObjectCreate;
+		exports.ObjectCtor = ObjectCtor;
+		exports.ObjectDefineProperties = ObjectDefineProperties;
+		exports.ObjectDefineProperty = ObjectDefineProperty;
+		exports.ObjectEntries = ObjectEntries;
+		exports.ObjectFreeze = ObjectFreeze;
+		exports.ObjectFromEntries = ObjectFromEntries;
+		exports.ObjectGetOwnPropertyDescriptor = ObjectGetOwnPropertyDescriptor;
+		exports.ObjectGetOwnPropertyDescriptors = ObjectGetOwnPropertyDescriptors;
+		exports.ObjectGetOwnPropertyNames = ObjectGetOwnPropertyNames;
+		exports.ObjectGetOwnPropertySymbols = ObjectGetOwnPropertySymbols;
+		exports.ObjectGetPrototypeOf = ObjectGetPrototypeOf;
+		exports.ObjectHasOwn = ObjectHasOwn;
+		exports.ObjectIs = ObjectIs;
+		exports.ObjectIsExtensible = ObjectIsExtensible;
+		exports.ObjectIsFrozen = ObjectIsFrozen;
+		exports.ObjectIsSealed = ObjectIsSealed;
+		exports.ObjectKeys = ObjectKeys;
+		exports.ObjectPreventExtensions = ObjectPreventExtensions;
+		exports.ObjectPrototype = ObjectPrototype;
+		exports.ObjectPrototypeDefineGetter = ObjectPrototypeDefineGetter;
+		exports.ObjectPrototypeDefineSetter = ObjectPrototypeDefineSetter;
+		exports.ObjectPrototypeHasOwnProperty = ObjectPrototypeHasOwnProperty;
+		exports.ObjectPrototypeIsPrototypeOf = ObjectPrototypeIsPrototypeOf;
+		exports.ObjectPrototypeLookupGetter = ObjectPrototypeLookupGetter;
+		exports.ObjectPrototypeLookupSetter = ObjectPrototypeLookupSetter;
+		exports.ObjectPrototypePropertyIsEnumerable = ObjectPrototypePropertyIsEnumerable;
+		exports.ObjectPrototypeToString = ObjectPrototypeToString;
+		exports.ObjectPrototypeValueOf = ObjectPrototypeValueOf;
+		exports.ObjectSeal = ObjectSeal;
+		exports.ObjectSetPrototypeOf = ObjectSetPrototypeOf;
+		exports.ObjectValues = ObjectValues;
+	}));
+	var require_map_set = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_uncurry = require_uncurry();
+		const require_primordials_object = require_object();
 		const require_primordials_error = require_error();
 		/**
 		* @file Safe references to `Map`, `Set`, `WeakMap`, `WeakSet`, and `WeakRef`.
@@ -867,6 +956,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const SetPrototypeSymmetricDifference = require_primordials_uncurry.uncurryThis(Set.prototype.symmetricDifference);
 		const SetPrototypeUnion = require_primordials_uncurry.uncurryThis(Set.prototype.union);
 		const SetPrototypeValues = require_primordials_uncurry.uncurryThis(Set.prototype.values);
+		const SetPrototypeSizeGetter = require_primordials_uncurry.uncurryThis(require_primordials_object.ObjectGetOwnPropertyDescriptor(Set.prototype, "size").get);
 		const WeakMapPrototypeDelete = require_primordials_uncurry.uncurryThis(WeakMap.prototype.delete);
 		const WeakMapPrototypeGet = require_primordials_uncurry.uncurryThis(WeakMap.prototype.get);
 		const WeakMapPrototypeGetOrInsert = WeakMap.prototype.getOrInsert === void 0 ? weakMapGetOrInsertFallback : require_primordials_uncurry.uncurryThis(WeakMap.prototype.getOrInsert);
@@ -900,54 +990,55 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			WeakMapPrototypeSet(map, key, value);
 			return value;
 		}
-		exports$7.MapCtor = MapCtor;
-		exports$7.MapPrototypeClear = MapPrototypeClear;
-		exports$7.MapPrototypeDelete = MapPrototypeDelete;
-		exports$7.MapPrototypeEntries = MapPrototypeEntries;
-		exports$7.MapPrototypeForEach = MapPrototypeForEach;
-		exports$7.MapPrototypeGet = MapPrototypeGet;
-		exports$7.MapPrototypeGetOrInsert = MapPrototypeGetOrInsert;
-		exports$7.MapPrototypeGetOrInsertComputed = MapPrototypeGetOrInsertComputed;
-		exports$7.MapPrototypeHas = MapPrototypeHas;
-		exports$7.MapPrototypeKeys = MapPrototypeKeys;
-		exports$7.MapPrototypeSet = MapPrototypeSet;
-		exports$7.MapPrototypeValues = MapPrototypeValues;
-		exports$7.SetCtor = SetCtor;
-		exports$7.SetPrototypeAdd = SetPrototypeAdd;
-		exports$7.SetPrototypeClear = SetPrototypeClear;
-		exports$7.SetPrototypeDelete = SetPrototypeDelete;
-		exports$7.SetPrototypeDifference = SetPrototypeDifference;
-		exports$7.SetPrototypeEntries = SetPrototypeEntries;
-		exports$7.SetPrototypeForEach = SetPrototypeForEach;
-		exports$7.SetPrototypeHas = SetPrototypeHas;
-		exports$7.SetPrototypeIntersection = SetPrototypeIntersection;
-		exports$7.SetPrototypeIsDisjointFrom = SetPrototypeIsDisjointFrom;
-		exports$7.SetPrototypeIsSubsetOf = SetPrototypeIsSubsetOf;
-		exports$7.SetPrototypeIsSupersetOf = SetPrototypeIsSupersetOf;
-		exports$7.SetPrototypeKeys = SetPrototypeKeys;
-		exports$7.SetPrototypeSymmetricDifference = SetPrototypeSymmetricDifference;
-		exports$7.SetPrototypeUnion = SetPrototypeUnion;
-		exports$7.SetPrototypeValues = SetPrototypeValues;
-		exports$7.WeakMapCtor = WeakMapCtor;
-		exports$7.WeakMapPrototypeDelete = WeakMapPrototypeDelete;
-		exports$7.WeakMapPrototypeGet = WeakMapPrototypeGet;
-		exports$7.WeakMapPrototypeGetOrInsert = WeakMapPrototypeGetOrInsert;
-		exports$7.WeakMapPrototypeGetOrInsertComputed = WeakMapPrototypeGetOrInsertComputed;
-		exports$7.WeakMapPrototypeHas = WeakMapPrototypeHas;
-		exports$7.WeakMapPrototypeSet = WeakMapPrototypeSet;
-		exports$7.WeakRefCtor = WeakRefCtor;
-		exports$7.WeakSetCtor = WeakSetCtor;
-		exports$7.WeakSetPrototypeAdd = WeakSetPrototypeAdd;
-		exports$7.WeakSetPrototypeDelete = WeakSetPrototypeDelete;
-		exports$7.WeakSetPrototypeHas = WeakSetPrototypeHas;
-		exports$7.mapGetOrInsertComputedFallback = mapGetOrInsertComputedFallback;
-		exports$7.mapGetOrInsertFallback = mapGetOrInsertFallback;
-		exports$7.weakMapGetOrInsertComputedFallback = weakMapGetOrInsertComputedFallback;
-		exports$7.weakMapGetOrInsertFallback = weakMapGetOrInsertFallback;
+		exports.MapCtor = MapCtor;
+		exports.MapPrototypeClear = MapPrototypeClear;
+		exports.MapPrototypeDelete = MapPrototypeDelete;
+		exports.MapPrototypeEntries = MapPrototypeEntries;
+		exports.MapPrototypeForEach = MapPrototypeForEach;
+		exports.MapPrototypeGet = MapPrototypeGet;
+		exports.MapPrototypeGetOrInsert = MapPrototypeGetOrInsert;
+		exports.MapPrototypeGetOrInsertComputed = MapPrototypeGetOrInsertComputed;
+		exports.MapPrototypeHas = MapPrototypeHas;
+		exports.MapPrototypeKeys = MapPrototypeKeys;
+		exports.MapPrototypeSet = MapPrototypeSet;
+		exports.MapPrototypeValues = MapPrototypeValues;
+		exports.SetCtor = SetCtor;
+		exports.SetPrototypeAdd = SetPrototypeAdd;
+		exports.SetPrototypeClear = SetPrototypeClear;
+		exports.SetPrototypeDelete = SetPrototypeDelete;
+		exports.SetPrototypeDifference = SetPrototypeDifference;
+		exports.SetPrototypeEntries = SetPrototypeEntries;
+		exports.SetPrototypeForEach = SetPrototypeForEach;
+		exports.SetPrototypeHas = SetPrototypeHas;
+		exports.SetPrototypeIntersection = SetPrototypeIntersection;
+		exports.SetPrototypeIsDisjointFrom = SetPrototypeIsDisjointFrom;
+		exports.SetPrototypeIsSubsetOf = SetPrototypeIsSubsetOf;
+		exports.SetPrototypeIsSupersetOf = SetPrototypeIsSupersetOf;
+		exports.SetPrototypeKeys = SetPrototypeKeys;
+		exports.SetPrototypeSizeGetter = SetPrototypeSizeGetter;
+		exports.SetPrototypeSymmetricDifference = SetPrototypeSymmetricDifference;
+		exports.SetPrototypeUnion = SetPrototypeUnion;
+		exports.SetPrototypeValues = SetPrototypeValues;
+		exports.WeakMapCtor = WeakMapCtor;
+		exports.WeakMapPrototypeDelete = WeakMapPrototypeDelete;
+		exports.WeakMapPrototypeGet = WeakMapPrototypeGet;
+		exports.WeakMapPrototypeGetOrInsert = WeakMapPrototypeGetOrInsert;
+		exports.WeakMapPrototypeGetOrInsertComputed = WeakMapPrototypeGetOrInsertComputed;
+		exports.WeakMapPrototypeHas = WeakMapPrototypeHas;
+		exports.WeakMapPrototypeSet = WeakMapPrototypeSet;
+		exports.WeakRefCtor = WeakRefCtor;
+		exports.WeakSetCtor = WeakSetCtor;
+		exports.WeakSetPrototypeAdd = WeakSetPrototypeAdd;
+		exports.WeakSetPrototypeDelete = WeakSetPrototypeDelete;
+		exports.WeakSetPrototypeHas = WeakSetPrototypeHas;
+		exports.mapGetOrInsertComputedFallback = mapGetOrInsertComputedFallback;
+		exports.mapGetOrInsertFallback = mapGetOrInsertFallback;
+		exports.weakMapGetOrInsertComputedFallback = weakMapGetOrInsertComputedFallback;
+		exports.weakMapGetOrInsertFallback = weakMapGetOrInsertFallback;
 	}));
-	var require_regexp$1 = /* @__PURE__ */ __commonJSMin(((exports$8) => {
-		Object.defineProperty(exports$8, Symbol.toStringTag, { value: "Module" });
-		const require_primordials_uncurry = require_uncurry$1();
+	var require_regexp = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_uncurry = require_uncurry();
 		/**
 		* @file Safe references to `RegExp` and its prototype methods. `RegExp.escape`
 		*   is ES2025; the primordial is typed `Function | undefined` so older runtimes
@@ -962,16 +1053,16 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const RegExpPrototypeTest = require_primordials_uncurry.uncurryThis(RegExp.prototype.test);
 		const RegExpPrototypeSymbolMatch = require_primordials_uncurry.uncurryThis(RegExp.prototype[Symbol.match]);
 		const RegExpPrototypeSymbolReplace = require_primordials_uncurry.uncurryThis(RegExp.prototype[Symbol.replace]);
-		exports$8.RegExpCtor = RegExpCtor;
-		exports$8.RegExpEscape = RegExpEscape;
-		exports$8.RegExpPrototypeExec = RegExpPrototypeExec;
-		exports$8.RegExpPrototypeSymbolMatch = RegExpPrototypeSymbolMatch;
-		exports$8.RegExpPrototypeSymbolReplace = RegExpPrototypeSymbolReplace;
-		exports$8.RegExpPrototypeTest = RegExpPrototypeTest;
+		exports.RegExpCtor = RegExpCtor;
+		exports.RegExpEscape = RegExpEscape;
+		exports.RegExpPrototypeExec = RegExpPrototypeExec;
+		exports.RegExpPrototypeSymbolMatch = RegExpPrototypeSymbolMatch;
+		exports.RegExpPrototypeSymbolReplace = RegExpPrototypeSymbolReplace;
+		exports.RegExpPrototypeTest = RegExpPrototypeTest;
 	}));
-	var require_primordial$1 = /* @__PURE__ */ __commonJSMin(((exports$9) => {
-		Object.defineProperty(exports$9, Symbol.toStringTag, { value: "Module" });
-		const require_node_module = require_module$1();
+	var require_primordial = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_node_module = require_module();
 		/**
 		* @file Lazy-loader for socket-btm's `node:smol-primordial` binding.
 		*   `node:smol-primordial` provides V8 Fast API typed implementations of Math.*
@@ -1002,11 +1093,11 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			return smolPrimordial;
 		}
-		exports$9.getSmolPrimordial = getSmolPrimordial;
+		exports.getSmolPrimordial = getSmolPrimordial;
 	}));
-	var require_string$1 = /* @__PURE__ */ __commonJSMin(((exports$10) => {
-		Object.defineProperty(exports$10, Symbol.toStringTag, { value: "Module" });
-		const require_primordials_uncurry = require_uncurry$1();
+	var require_string = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_uncurry = require_uncurry();
 		/**
 		* @file Safe references to `String` static methods and prototype methods.
 		*   `StringPrototypeCharCodeAt` prefers the smol Fast API binding for ASCII
@@ -1036,7 +1127,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		*   `src/socketsecurity/primordial/primordial_binding.cc:41-72` for the
 		*   canonical design statement.
 		*/
-		const smolPrimordial = require_primordial$1().getSmolPrimordial();
+		const smolPrimordial = require_primordial().getSmolPrimordial();
 		const StringCtor = String;
 		const StringFromCharCode = String.fromCharCode;
 		const StringFromCodePoint = String.fromCodePoint;
@@ -1044,12 +1135,13 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const StringPrototypeAt = require_primordials_uncurry.uncurryThis(String.prototype.at);
 		const StringPrototypeCharAt = require_primordials_uncurry.uncurryThis(String.prototype.charAt);
 		const smolCharCodeAt = smolPrimordial?.stringCharCodeAt;
-		/* c8 ignore start - smol Node fast path unreachable on stock Node test runner */
-		const StringPrototypeCharCodeAt = smolCharCodeAt ? (s, i) => {
+		/* c8 ignore start - the smol Fast API binding ships only on socket-btm's smol Node binary, so this body cannot run under the stock-Node runner */
+		function smolStringCharCodeAt(s, i) {
 			const code = smolCharCodeAt(s, i);
 			return code === -1 ? NaN : code;
-		} : require_primordials_uncurry.uncurryThis(String.prototype.charCodeAt);
+		}
 		/* c8 ignore stop */
+		const StringPrototypeCharCodeAt = smolCharCodeAt ? smolStringCharCodeAt : require_primordials_uncurry.uncurryThis(String.prototype.charCodeAt);
 		const StringPrototypeCodePointAt = require_primordials_uncurry.uncurryThis(String.prototype.codePointAt);
 		const StringPrototypeConcat = require_primordials_uncurry.uncurryThis(String.prototype.concat);
 		const StringPrototypeEndsWith = require_primordials_uncurry.uncurryThis(String.prototype.endsWith);
@@ -1081,50 +1173,51 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const StringPrototypeTrimEnd = require_primordials_uncurry.uncurryThis(String.prototype.trimEnd);
 		const StringPrototypeTrimStart = require_primordials_uncurry.uncurryThis(String.prototype.trimStart);
 		const StringPrototypeValueOf = require_primordials_uncurry.uncurryThis(String.prototype.valueOf);
-		exports$10.StringCtor = StringCtor;
-		exports$10.StringFromCharCode = StringFromCharCode;
-		exports$10.StringFromCodePoint = StringFromCodePoint;
-		exports$10.StringPrototypeAt = StringPrototypeAt;
-		exports$10.StringPrototypeCharAt = StringPrototypeCharAt;
-		exports$10.StringPrototypeCharCodeAt = StringPrototypeCharCodeAt;
-		exports$10.StringPrototypeCodePointAt = StringPrototypeCodePointAt;
-		exports$10.StringPrototypeConcat = StringPrototypeConcat;
-		exports$10.StringPrototypeEndsWith = StringPrototypeEndsWith;
-		exports$10.StringPrototypeIncludes = StringPrototypeIncludes;
-		exports$10.StringPrototypeIndexOf = StringPrototypeIndexOf;
-		exports$10.StringPrototypeIsWellFormed = StringPrototypeIsWellFormed;
-		exports$10.StringPrototypeLastIndexOf = StringPrototypeLastIndexOf;
-		exports$10.StringPrototypeLocaleCompare = StringPrototypeLocaleCompare;
-		exports$10.StringPrototypeMatch = StringPrototypeMatch;
-		exports$10.StringPrototypeMatchAll = StringPrototypeMatchAll;
-		exports$10.StringPrototypeNormalize = StringPrototypeNormalize;
-		exports$10.StringPrototypePadEnd = StringPrototypePadEnd;
-		exports$10.StringPrototypePadStart = StringPrototypePadStart;
-		exports$10.StringPrototypeRepeat = StringPrototypeRepeat;
-		exports$10.StringPrototypeReplace = StringPrototypeReplace;
-		exports$10.StringPrototypeReplaceAll = StringPrototypeReplaceAll;
-		exports$10.StringPrototypeSearch = StringPrototypeSearch;
-		exports$10.StringPrototypeSlice = StringPrototypeSlice;
-		exports$10.StringPrototypeSplit = StringPrototypeSplit;
-		exports$10.StringPrototypeStartsWith = StringPrototypeStartsWith;
-		exports$10.StringPrototypeSubstring = StringPrototypeSubstring;
-		exports$10.StringPrototypeToLocaleLowerCase = StringPrototypeToLocaleLowerCase;
-		exports$10.StringPrototypeToLocaleUpperCase = StringPrototypeToLocaleUpperCase;
-		exports$10.StringPrototypeToLowerCase = StringPrototypeToLowerCase;
-		exports$10.StringPrototypeToString = StringPrototypeToString;
-		exports$10.StringPrototypeToUpperCase = StringPrototypeToUpperCase;
-		exports$10.StringPrototypeToWellFormed = StringPrototypeToWellFormed;
-		exports$10.StringPrototypeTrim = StringPrototypeTrim;
-		exports$10.StringPrototypeTrimEnd = StringPrototypeTrimEnd;
-		exports$10.StringPrototypeTrimStart = StringPrototypeTrimStart;
-		exports$10.StringPrototypeValueOf = StringPrototypeValueOf;
-		exports$10.StringRaw = StringRaw;
+		exports.StringCtor = StringCtor;
+		exports.StringFromCharCode = StringFromCharCode;
+		exports.StringFromCodePoint = StringFromCodePoint;
+		exports.StringPrototypeAt = StringPrototypeAt;
+		exports.StringPrototypeCharAt = StringPrototypeCharAt;
+		exports.StringPrototypeCharCodeAt = StringPrototypeCharCodeAt;
+		exports.StringPrototypeCodePointAt = StringPrototypeCodePointAt;
+		exports.StringPrototypeConcat = StringPrototypeConcat;
+		exports.StringPrototypeEndsWith = StringPrototypeEndsWith;
+		exports.StringPrototypeIncludes = StringPrototypeIncludes;
+		exports.StringPrototypeIndexOf = StringPrototypeIndexOf;
+		exports.StringPrototypeIsWellFormed = StringPrototypeIsWellFormed;
+		exports.StringPrototypeLastIndexOf = StringPrototypeLastIndexOf;
+		exports.StringPrototypeLocaleCompare = StringPrototypeLocaleCompare;
+		exports.StringPrototypeMatch = StringPrototypeMatch;
+		exports.StringPrototypeMatchAll = StringPrototypeMatchAll;
+		exports.StringPrototypeNormalize = StringPrototypeNormalize;
+		exports.StringPrototypePadEnd = StringPrototypePadEnd;
+		exports.StringPrototypePadStart = StringPrototypePadStart;
+		exports.StringPrototypeRepeat = StringPrototypeRepeat;
+		exports.StringPrototypeReplace = StringPrototypeReplace;
+		exports.StringPrototypeReplaceAll = StringPrototypeReplaceAll;
+		exports.StringPrototypeSearch = StringPrototypeSearch;
+		exports.StringPrototypeSlice = StringPrototypeSlice;
+		exports.StringPrototypeSplit = StringPrototypeSplit;
+		exports.StringPrototypeStartsWith = StringPrototypeStartsWith;
+		exports.StringPrototypeSubstring = StringPrototypeSubstring;
+		exports.StringPrototypeToLocaleLowerCase = StringPrototypeToLocaleLowerCase;
+		exports.StringPrototypeToLocaleUpperCase = StringPrototypeToLocaleUpperCase;
+		exports.StringPrototypeToLowerCase = StringPrototypeToLowerCase;
+		exports.StringPrototypeToString = StringPrototypeToString;
+		exports.StringPrototypeToUpperCase = StringPrototypeToUpperCase;
+		exports.StringPrototypeToWellFormed = StringPrototypeToWellFormed;
+		exports.StringPrototypeTrim = StringPrototypeTrim;
+		exports.StringPrototypeTrimEnd = StringPrototypeTrimEnd;
+		exports.StringPrototypeTrimStart = StringPrototypeTrimStart;
+		exports.StringPrototypeValueOf = StringPrototypeValueOf;
+		exports.StringRaw = StringRaw;
+		exports.smolStringCharCodeAt = smolStringCharCodeAt;
 	}));
 	var import_purl = require_purl();
 	var import_error = require_error();
 	var import_map_set = require_map_set();
-	var import_regexp = require_regexp$1();
-	var import_string = require_string$1();
+	var import_regexp = require_regexp();
+	var import_string = require_string();
 	let cachedPackageURL$2;
 	/**
 	* @internal Register the `PackageURL` class for string parsing in compare functions.
@@ -1169,7 +1262,8 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (regex === void 0) {
 			if (pattern.length > MAX_PATTERN_LENGTH) return false;
 			if (countWildcards(pattern) > MAX_WILDCARDS_PER_PATTERN) return false;
-			regex = new import_regexp.RegExpCtor(`^${(0, import_string.StringPrototypeReplace)((0, import_string.StringPrototypeReplace)((0, import_string.StringPrototypeReplace)((0, import_string.StringPrototypeReplace)(pattern, /[.+^${}()|[\]\\]/g, "\\$&"), /\*/g, ".*"), /\?/g, "."), /(?:\.\*)+/g, ".*")}$`);
+			const regexPattern = (0, import_string.StringPrototypeReplace)((0, import_string.StringPrototypeReplace)((0, import_string.StringPrototypeReplace)(pattern, /[.+^${}()|[\]\\]/g, "\\$&"), /\*/g, ".*"), /\?/g, ".");
+			regex = new import_regexp.RegExpCtor(`^${(0, import_string.StringPrototypeReplace)(regexPattern, /(?:\.\*)+/g, ".*")}$`);
 			if (wildcardRegexCache.size >= WILDCARD_CACHE_MAX) wildcardRegexCache.delete(wildcardRegexCache.keys().next().value);
 			wildcardRegexCache.set(pattern, regex);
 		} else {
@@ -1326,6 +1420,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const { typePattern, namespacePattern, namePattern, versionPattern } = parsed;
 		return matchComponent(typePattern, purl.type ?? "") && matchComponent(namespacePattern ?? "", purl.namespace ?? "") && matchComponent(namePattern, purl.name ?? "") && matchComponent(versionPattern ?? "", purl.version ?? "");
 	}
+	function createWildcardMatcher(pattern) {
+		return pattern && ((0, import_string.StringPrototypeIncludes)(pattern, "*") || (0, import_string.StringPrototypeIncludes)(pattern, "?")) ? (value) => matchWildcard(pattern, value) : void 0;
+	}
 	/**
 	* Create a reusable matcher function from a pattern. More efficient for testing
 	* multiple `purl`s against the same pattern.
@@ -1347,24 +1444,24 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const parsed = parsePattern(pattern);
 		if (!parsed) return () => false;
 		const { typePattern, namespacePattern, namePattern, versionPattern } = parsed;
-		const typeMatcher = typePattern && ((0, import_string.StringPrototypeIncludes)(typePattern, "*") || (0, import_string.StringPrototypeIncludes)(typePattern, "?")) ? (value) => matchWildcard(typePattern, value) : void 0;
-		const namespaceMatcher = namespacePattern && ((0, import_string.StringPrototypeIncludes)(namespacePattern, "*") || (0, import_string.StringPrototypeIncludes)(namespacePattern, "?")) && namespacePattern ? (value) => matchWildcard(namespacePattern, value) : void 0;
-		const nameMatcher = namePattern && ((0, import_string.StringPrototypeIncludes)(namePattern, "*") || (0, import_string.StringPrototypeIncludes)(namePattern, "?")) ? (value) => matchWildcard(namePattern, value) : void 0;
-		const versionMatcher = versionPattern && ((0, import_string.StringPrototypeIncludes)(versionPattern, "*") || (0, import_string.StringPrototypeIncludes)(versionPattern, "?")) && versionPattern ? (value) => matchWildcard(versionPattern, value) : void 0;
+		const typeMatcher = createWildcardMatcher(typePattern);
+		const namespaceMatcher = createWildcardMatcher(namespacePattern);
+		const nameMatcher = createWildcardMatcher(namePattern);
+		const versionMatcher = createWildcardMatcher(versionPattern);
 		return (_purl) => {
 			return matchComponent(typePattern, _purl.type ?? "", typeMatcher) && matchComponent(namespacePattern ?? "", _purl.namespace ?? "", namespaceMatcher) && matchComponent(namePattern, _purl.name ?? "", nameMatcher) && matchComponent(versionPattern ?? "", _purl.version ?? "", versionMatcher);
 		};
 	}
-	var require_array = /* @__PURE__ */ __commonJSMin(((exports$11) => {
-		Object.defineProperty(exports$11, Symbol.toStringTag, { value: "Module" });
-		const require_primordials_uncurry = require_uncurry$1();
+	var require_array$1 = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_uncurry = require_uncurry();
 		/**
 		* @file Safe references to `Array`, typed-array, `ArrayBuffer`, `DataView`,
 		*   `Atomics`, and shared iterator-prototype primordials. `Array.fromAsync` and
 		*   `Array.prototype.with` are ES2024 / ES2023; the primordial captures the
 		*   live reference at module load so consumers never see a tampered global.
 		*/
-		const smolPrimordial = require_primordial$1().getSmolPrimordial();
+		const smolPrimordial = require_primordial().getSmolPrimordial();
 		const ArrayCtor = Array;
 		const ArrayBufferCtor = ArrayBuffer;
 		const DataViewCtor = DataView;
@@ -1433,145 +1530,67 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		/* c8 ignore start */
 		const IteratorPrototypeReturn = typeof iteratorProto.return === "function" ? require_primordials_uncurry.uncurryThis(iteratorProto.return) : void 0;
 		/* c8 ignore stop */
-		exports$11.ArrayBufferCtor = ArrayBufferCtor;
-		exports$11.ArrayBufferIsView = ArrayBufferIsView;
-		exports$11.ArrayCtor = ArrayCtor;
-		exports$11.ArrayFrom = ArrayFrom;
-		exports$11.ArrayFromAsync = ArrayFromAsync;
-		exports$11.ArrayIsArray = ArrayIsArray;
-		exports$11.ArrayOf = ArrayOf;
-		exports$11.ArrayPrototypeAt = ArrayPrototypeAt;
-		exports$11.ArrayPrototypeConcat = ArrayPrototypeConcat;
-		exports$11.ArrayPrototypeCopyWithin = ArrayPrototypeCopyWithin;
-		exports$11.ArrayPrototypeEntries = ArrayPrototypeEntries;
-		exports$11.ArrayPrototypeEvery = ArrayPrototypeEvery;
-		exports$11.ArrayPrototypeFill = ArrayPrototypeFill;
-		exports$11.ArrayPrototypeFilter = ArrayPrototypeFilter;
-		exports$11.ArrayPrototypeFind = ArrayPrototypeFind;
-		exports$11.ArrayPrototypeFindIndex = ArrayPrototypeFindIndex;
-		exports$11.ArrayPrototypeFindLast = ArrayPrototypeFindLast;
-		exports$11.ArrayPrototypeFindLastIndex = ArrayPrototypeFindLastIndex;
-		exports$11.ArrayPrototypeFlat = ArrayPrototypeFlat;
-		exports$11.ArrayPrototypeFlatMap = ArrayPrototypeFlatMap;
-		exports$11.ArrayPrototypeForEach = ArrayPrototypeForEach;
-		exports$11.ArrayPrototypeIncludes = ArrayPrototypeIncludes;
-		exports$11.ArrayPrototypeIndexOf = ArrayPrototypeIndexOf;
-		exports$11.ArrayPrototypeJoin = ArrayPrototypeJoin;
-		exports$11.ArrayPrototypeKeys = ArrayPrototypeKeys;
-		exports$11.ArrayPrototypeLastIndexOf = ArrayPrototypeLastIndexOf;
-		exports$11.ArrayPrototypeMap = ArrayPrototypeMap;
-		exports$11.ArrayPrototypePop = ArrayPrototypePop;
-		exports$11.ArrayPrototypePush = ArrayPrototypePush;
-		exports$11.ArrayPrototypeReduce = ArrayPrototypeReduce;
-		exports$11.ArrayPrototypeReduceRight = ArrayPrototypeReduceRight;
-		exports$11.ArrayPrototypeReverse = ArrayPrototypeReverse;
-		exports$11.ArrayPrototypeShift = ArrayPrototypeShift;
-		exports$11.ArrayPrototypeSlice = ArrayPrototypeSlice;
-		exports$11.ArrayPrototypeSome = ArrayPrototypeSome;
-		exports$11.ArrayPrototypeSort = ArrayPrototypeSort;
-		exports$11.ArrayPrototypeSplice = ArrayPrototypeSplice;
-		exports$11.ArrayPrototypeToLocaleString = ArrayPrototypeToLocaleString;
-		exports$11.ArrayPrototypeToReversed = ArrayPrototypeToReversed;
-		exports$11.ArrayPrototypeToSorted = ArrayPrototypeToSorted;
-		exports$11.ArrayPrototypeToSpliced = ArrayPrototypeToSpliced;
-		exports$11.ArrayPrototypeToString = ArrayPrototypeToString;
-		exports$11.ArrayPrototypeUnshift = ArrayPrototypeUnshift;
-		exports$11.ArrayPrototypeValues = ArrayPrototypeValues;
-		exports$11.ArrayPrototypeWith = ArrayPrototypeWith;
-		exports$11.AtomicsWait = AtomicsWait;
-		exports$11.DataViewCtor = DataViewCtor;
-		exports$11.Float32ArrayCtor = Float32ArrayCtor;
-		exports$11.Float64ArrayCtor = Float64ArrayCtor;
-		exports$11.Int16ArrayCtor = Int16ArrayCtor;
-		exports$11.Int32ArrayCtor = Int32ArrayCtor;
-		exports$11.Int8ArrayCtor = Int8ArrayCtor;
-		exports$11.IteratorPrototypeNext = IteratorPrototypeNext;
-		exports$11.IteratorPrototypeReturn = IteratorPrototypeReturn;
-		exports$11.Uint16ArrayCtor = Uint16ArrayCtor;
-		exports$11.Uint32ArrayCtor = Uint32ArrayCtor;
-		exports$11.Uint8ArrayCtor = Uint8ArrayCtor;
-		exports$11.Uint8ClampedArrayCtor = Uint8ClampedArrayCtor;
+		exports.ArrayBufferCtor = ArrayBufferCtor;
+		exports.ArrayBufferIsView = ArrayBufferIsView;
+		exports.ArrayCtor = ArrayCtor;
+		exports.ArrayFrom = ArrayFrom;
+		exports.ArrayFromAsync = ArrayFromAsync;
+		exports.ArrayIsArray = ArrayIsArray;
+		exports.ArrayOf = ArrayOf;
+		exports.ArrayPrototypeAt = ArrayPrototypeAt;
+		exports.ArrayPrototypeConcat = ArrayPrototypeConcat;
+		exports.ArrayPrototypeCopyWithin = ArrayPrototypeCopyWithin;
+		exports.ArrayPrototypeEntries = ArrayPrototypeEntries;
+		exports.ArrayPrototypeEvery = ArrayPrototypeEvery;
+		exports.ArrayPrototypeFill = ArrayPrototypeFill;
+		exports.ArrayPrototypeFilter = ArrayPrototypeFilter;
+		exports.ArrayPrototypeFind = ArrayPrototypeFind;
+		exports.ArrayPrototypeFindIndex = ArrayPrototypeFindIndex;
+		exports.ArrayPrototypeFindLast = ArrayPrototypeFindLast;
+		exports.ArrayPrototypeFindLastIndex = ArrayPrototypeFindLastIndex;
+		exports.ArrayPrototypeFlat = ArrayPrototypeFlat;
+		exports.ArrayPrototypeFlatMap = ArrayPrototypeFlatMap;
+		exports.ArrayPrototypeForEach = ArrayPrototypeForEach;
+		exports.ArrayPrototypeIncludes = ArrayPrototypeIncludes;
+		exports.ArrayPrototypeIndexOf = ArrayPrototypeIndexOf;
+		exports.ArrayPrototypeJoin = ArrayPrototypeJoin;
+		exports.ArrayPrototypeKeys = ArrayPrototypeKeys;
+		exports.ArrayPrototypeLastIndexOf = ArrayPrototypeLastIndexOf;
+		exports.ArrayPrototypeMap = ArrayPrototypeMap;
+		exports.ArrayPrototypePop = ArrayPrototypePop;
+		exports.ArrayPrototypePush = ArrayPrototypePush;
+		exports.ArrayPrototypeReduce = ArrayPrototypeReduce;
+		exports.ArrayPrototypeReduceRight = ArrayPrototypeReduceRight;
+		exports.ArrayPrototypeReverse = ArrayPrototypeReverse;
+		exports.ArrayPrototypeShift = ArrayPrototypeShift;
+		exports.ArrayPrototypeSlice = ArrayPrototypeSlice;
+		exports.ArrayPrototypeSome = ArrayPrototypeSome;
+		exports.ArrayPrototypeSort = ArrayPrototypeSort;
+		exports.ArrayPrototypeSplice = ArrayPrototypeSplice;
+		exports.ArrayPrototypeToLocaleString = ArrayPrototypeToLocaleString;
+		exports.ArrayPrototypeToReversed = ArrayPrototypeToReversed;
+		exports.ArrayPrototypeToSorted = ArrayPrototypeToSorted;
+		exports.ArrayPrototypeToSpliced = ArrayPrototypeToSpliced;
+		exports.ArrayPrototypeToString = ArrayPrototypeToString;
+		exports.ArrayPrototypeUnshift = ArrayPrototypeUnshift;
+		exports.ArrayPrototypeValues = ArrayPrototypeValues;
+		exports.ArrayPrototypeWith = ArrayPrototypeWith;
+		exports.AtomicsWait = AtomicsWait;
+		exports.DataViewCtor = DataViewCtor;
+		exports.Float32ArrayCtor = Float32ArrayCtor;
+		exports.Float64ArrayCtor = Float64ArrayCtor;
+		exports.Int16ArrayCtor = Int16ArrayCtor;
+		exports.Int32ArrayCtor = Int32ArrayCtor;
+		exports.Int8ArrayCtor = Int8ArrayCtor;
+		exports.IteratorPrototypeNext = IteratorPrototypeNext;
+		exports.IteratorPrototypeReturn = IteratorPrototypeReturn;
+		exports.Uint16ArrayCtor = Uint16ArrayCtor;
+		exports.Uint32ArrayCtor = Uint32ArrayCtor;
+		exports.Uint8ArrayCtor = Uint8ArrayCtor;
+		exports.Uint8ClampedArrayCtor = Uint8ClampedArrayCtor;
 	}));
-	var require_object = /* @__PURE__ */ __commonJSMin(((exports$12) => {
-		Object.defineProperty(exports$12, Symbol.toStringTag, { value: "Module" });
-		const require_primordials_uncurry = require_uncurry$1();
-		/**
-		* @file Safe references to `Object` static methods and prototype methods. Annex
-		*   B legacy accessor methods (`__defineGetter__`, `__lookupGetter__`, etc.)
-		*   are exposed alongside the canonical static methods — implementations exist
-		*   in V8, SpiderMonkey, and JavaScriptCore even though the spec calls them
-		*   "normative optional".
-		*/
-		const ObjectCtor = Object;
-		const ObjectAssign = Object.assign;
-		const ObjectCreate = Object.create;
-		const ObjectDefineProperties = Object.defineProperties;
-		const ObjectDefineProperty = Object.defineProperty;
-		const ObjectEntries = Object.entries;
-		const ObjectFreeze = Object.freeze;
-		const ObjectFromEntries = Object.fromEntries;
-		const ObjectGetOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
-		const ObjectGetOwnPropertyDescriptors = Object.getOwnPropertyDescriptors;
-		const ObjectGetOwnPropertyNames = Object.getOwnPropertyNames;
-		const ObjectGetOwnPropertySymbols = Object.getOwnPropertySymbols;
-		const ObjectGetPrototypeOf = Object.getPrototypeOf;
-		const ObjectHasOwn = Object.hasOwn;
-		const ObjectIs = Object.is;
-		const ObjectIsExtensible = Object.isExtensible;
-		const ObjectIsFrozen = Object.isFrozen;
-		const ObjectIsSealed = Object.isSealed;
-		const ObjectKeys = Object.keys;
-		const ObjectPreventExtensions = Object.preventExtensions;
-		const ObjectSeal = Object.seal;
-		const ObjectSetPrototypeOf = Object.setPrototypeOf;
-		const ObjectValues = Object.values;
-		const ObjectPrototype = Object.prototype;
-		const ObjectPrototypeHasOwnProperty = require_primordials_uncurry.uncurryThis(Object.prototype.hasOwnProperty);
-		const ObjectPrototypeIsPrototypeOf = require_primordials_uncurry.uncurryThis(Object.prototype.isPrototypeOf);
-		const ObjectPrototypePropertyIsEnumerable = require_primordials_uncurry.uncurryThis(Object.prototype.propertyIsEnumerable);
-		const ObjectPrototypeToString = require_primordials_uncurry.uncurryThis(Object.prototype.toString);
-		const ObjectPrototypeValueOf = require_primordials_uncurry.uncurryThis(Object.prototype.valueOf);
-		const objectProto = Object.prototype;
-		const ObjectPrototypeDefineGetter = require_primordials_uncurry.uncurryThis(objectProto.__defineGetter__);
-		const ObjectPrototypeDefineSetter = require_primordials_uncurry.uncurryThis(objectProto.__defineSetter__);
-		const ObjectPrototypeLookupGetter = require_primordials_uncurry.uncurryThis(objectProto.__lookupGetter__);
-		const ObjectPrototypeLookupSetter = require_primordials_uncurry.uncurryThis(objectProto.__lookupSetter__);
-		exports$12.ObjectAssign = ObjectAssign;
-		exports$12.ObjectCreate = ObjectCreate;
-		exports$12.ObjectCtor = ObjectCtor;
-		exports$12.ObjectDefineProperties = ObjectDefineProperties;
-		exports$12.ObjectDefineProperty = ObjectDefineProperty;
-		exports$12.ObjectEntries = ObjectEntries;
-		exports$12.ObjectFreeze = ObjectFreeze;
-		exports$12.ObjectFromEntries = ObjectFromEntries;
-		exports$12.ObjectGetOwnPropertyDescriptor = ObjectGetOwnPropertyDescriptor;
-		exports$12.ObjectGetOwnPropertyDescriptors = ObjectGetOwnPropertyDescriptors;
-		exports$12.ObjectGetOwnPropertyNames = ObjectGetOwnPropertyNames;
-		exports$12.ObjectGetOwnPropertySymbols = ObjectGetOwnPropertySymbols;
-		exports$12.ObjectGetPrototypeOf = ObjectGetPrototypeOf;
-		exports$12.ObjectHasOwn = ObjectHasOwn;
-		exports$12.ObjectIs = ObjectIs;
-		exports$12.ObjectIsExtensible = ObjectIsExtensible;
-		exports$12.ObjectIsFrozen = ObjectIsFrozen;
-		exports$12.ObjectIsSealed = ObjectIsSealed;
-		exports$12.ObjectKeys = ObjectKeys;
-		exports$12.ObjectPreventExtensions = ObjectPreventExtensions;
-		exports$12.ObjectPrototype = ObjectPrototype;
-		exports$12.ObjectPrototypeDefineGetter = ObjectPrototypeDefineGetter;
-		exports$12.ObjectPrototypeDefineSetter = ObjectPrototypeDefineSetter;
-		exports$12.ObjectPrototypeHasOwnProperty = ObjectPrototypeHasOwnProperty;
-		exports$12.ObjectPrototypeIsPrototypeOf = ObjectPrototypeIsPrototypeOf;
-		exports$12.ObjectPrototypeLookupGetter = ObjectPrototypeLookupGetter;
-		exports$12.ObjectPrototypeLookupSetter = ObjectPrototypeLookupSetter;
-		exports$12.ObjectPrototypePropertyIsEnumerable = ObjectPrototypePropertyIsEnumerable;
-		exports$12.ObjectPrototypeToString = ObjectPrototypeToString;
-		exports$12.ObjectPrototypeValueOf = ObjectPrototypeValueOf;
-		exports$12.ObjectSeal = ObjectSeal;
-		exports$12.ObjectSetPrototypeOf = ObjectSetPrototypeOf;
-		exports$12.ObjectValues = ObjectValues;
-	}));
-	var require_reflect = /* @__PURE__ */ __commonJSMin(((exports$13) => {
-		Object.defineProperty(exports$13, Symbol.toStringTag, { value: "Module" });
+	var require_reflect = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		/**
 		* @file Safe references to `Reflect.*`. **IMPORTANT**: do not destructure on
 		*   `Reflect` here. tsgo has a bug that mis-transpiles destructured exports.
@@ -1590,25 +1609,25 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const ReflectPreventExtensions = Reflect.preventExtensions;
 		const ReflectSet = Reflect.set;
 		const ReflectSetPrototypeOf = Reflect.setPrototypeOf;
-		exports$13.ReflectApply = ReflectApply;
-		exports$13.ReflectConstruct = ReflectConstruct;
-		exports$13.ReflectDefineProperty = ReflectDefineProperty;
-		exports$13.ReflectDeleteProperty = ReflectDeleteProperty;
-		exports$13.ReflectGet = ReflectGet;
-		exports$13.ReflectGetOwnPropertyDescriptor = ReflectGetOwnPropertyDescriptor;
-		exports$13.ReflectGetPrototypeOf = ReflectGetPrototypeOf;
-		exports$13.ReflectHas = ReflectHas;
-		exports$13.ReflectIsExtensible = ReflectIsExtensible;
-		exports$13.ReflectOwnKeys = ReflectOwnKeys;
-		exports$13.ReflectPreventExtensions = ReflectPreventExtensions;
-		exports$13.ReflectSet = ReflectSet;
-		exports$13.ReflectSetPrototypeOf = ReflectSetPrototypeOf;
+		exports.ReflectApply = ReflectApply;
+		exports.ReflectConstruct = ReflectConstruct;
+		exports.ReflectDefineProperty = ReflectDefineProperty;
+		exports.ReflectDeleteProperty = ReflectDeleteProperty;
+		exports.ReflectGet = ReflectGet;
+		exports.ReflectGetOwnPropertyDescriptor = ReflectGetOwnPropertyDescriptor;
+		exports.ReflectGetPrototypeOf = ReflectGetPrototypeOf;
+		exports.ReflectHas = ReflectHas;
+		exports.ReflectIsExtensible = ReflectIsExtensible;
+		exports.ReflectOwnKeys = ReflectOwnKeys;
+		exports.ReflectPreventExtensions = ReflectPreventExtensions;
+		exports.ReflectSet = ReflectSet;
+		exports.ReflectSetPrototypeOf = ReflectSetPrototypeOf;
 	}));
 	/**
 	* @file Object utility functions for type checking and immutable object
 	*   creation. Provides object validation and recursive freezing utilities.
 	*/
-	var import_array = require_array();
+	var import_array$1 = require_array$1();
 	var import_object = require_object();
 	var import_reflect = require_reflect();
 	/**
@@ -1619,6 +1638,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	function isObject(value) {
 		return value !== null && typeof value === "object";
 	}
+	function isUnfrozenObject(value) {
+		return value !== null && (typeof value === "object" || typeof value === "function") && !(0, import_object.ObjectIsFrozen)(value);
+	}
 	/**
 	* Recursively freeze an object and all nested objects. Uses breadth-first
 	* traversal with a queue for memory efficiency.
@@ -1626,7 +1648,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* @throws {Error} When object graph too large or circular reference detected.
 	*/
 	function recursiveFreeze(value_) {
-		if (value_ === null || !(typeof value_ === "object" || typeof value_ === "function") || (0, import_object.ObjectIsFrozen)(value_)) return value_;
+		if (!isUnfrozenObject(value_)) return value_;
 		const queue = [value_];
 		const visited = new import_map_set.WeakSetCtor();
 		visited.add(value_);
@@ -1636,9 +1658,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (pos === 1e6) throw new import_error.ErrorCtor("Object graph too large (exceeds 1,000,000 items).");
 			const obj = queue[pos++];
 			(0, import_object.ObjectFreeze)(obj);
-			if ((0, import_array.ArrayIsArray)(obj)) for (let i = 0, { length } = obj; i < length; i += 1) {
+			if ((0, import_array$1.ArrayIsArray)(obj)) for (let i = 0, { length } = obj; i < length; i += 1) {
 				const item = obj[i];
-				if (item !== null && (typeof item === "object" || typeof item === "function") && !(0, import_object.ObjectIsFrozen)(item) && !visited.has(item)) {
+				if (isUnfrozenObject(item) && !visited.has(item)) {
 					visited.add(item);
 					queue[queueLength++] = item;
 				}
@@ -1647,7 +1669,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 				const keys = (0, import_reflect.ReflectOwnKeys)(obj);
 				for (let i = 0, { length } = keys; i < length; i += 1) {
 					const propValue = obj[keys[i]];
-					if (propValue !== null && (typeof propValue === "object" || typeof propValue === "function") && !(0, import_object.ObjectIsFrozen)(propValue) && !visited.has(propValue)) {
+					if (isUnfrozenObject(propValue) && !visited.has(propValue)) {
 						visited.add(propValue);
 						queue[queueLength++] = propValue;
 					}
@@ -1656,9 +1678,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		return value_;
 	}
-	var require_url$1 = /* @__PURE__ */ __commonJSMin(((exports$14) => {
-		Object.defineProperty(exports$14, Symbol.toStringTag, { value: "Module" });
-		const require_primordials_uncurry = require_uncurry$1();
+	var require_url = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_uncurry = require_uncurry();
 		/**
 		* @file Safe references to `URL`, `URLSearchParams`, and the
 		*   `URLSearchParams.prototype` methods.
@@ -1690,26 +1712,26 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		* @unused No internal or Socket consumers; exercised only by its unit tests.
 		*/
 		const URLSearchParamsPrototypeSet = require_primordials_uncurry.uncurryThis(URLSearchParams.prototype.set);
-		exports$14.URLCtor = URLCtor;
-		exports$14.URLSearchParamsCtor = URLSearchParamsCtor;
-		exports$14.URLSearchParamsPrototypeAppend = URLSearchParamsPrototypeAppend;
-		exports$14.URLSearchParamsPrototypeDelete = URLSearchParamsPrototypeDelete;
-		exports$14.URLSearchParamsPrototypeForEach = URLSearchParamsPrototypeForEach;
-		exports$14.URLSearchParamsPrototypeGet = URLSearchParamsPrototypeGet;
-		exports$14.URLSearchParamsPrototypeGetAll = URLSearchParamsPrototypeGetAll;
-		exports$14.URLSearchParamsPrototypeHas = URLSearchParamsPrototypeHas;
-		exports$14.URLSearchParamsPrototypeSet = URLSearchParamsPrototypeSet;
+		exports.URLCtor = URLCtor;
+		exports.URLSearchParamsCtor = URLSearchParamsCtor;
+		exports.URLSearchParamsPrototypeAppend = URLSearchParamsPrototypeAppend;
+		exports.URLSearchParamsPrototypeDelete = URLSearchParamsPrototypeDelete;
+		exports.URLSearchParamsPrototypeForEach = URLSearchParamsPrototypeForEach;
+		exports.URLSearchParamsPrototypeGet = URLSearchParamsPrototypeGet;
+		exports.URLSearchParamsPrototypeGetAll = URLSearchParamsPrototypeGetAll;
+		exports.URLSearchParamsPrototypeHas = URLSearchParamsPrototypeHas;
+		exports.URLSearchParamsPrototypeSet = URLSearchParamsPrototypeSet;
 	}));
-	var require_number = /* @__PURE__ */ __commonJSMin(((exports$15) => {
-		Object.defineProperty(exports$15, Symbol.toStringTag, { value: "Module" });
-		const require_primordials_uncurry = require_uncurry$1();
+	var require_number = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_uncurry = require_uncurry();
 		/**
 		* @file Safe references to `Number`, its constants, predicates, and parse
 		*   helpers. Predicates prefer the smol fast-path (`node:smol-primordial`);
 		*   static `parseFloat` / `parseInt` use the FastOneByteString-typed bindings
 		*   for ASCII inputs and fall back to stock `Number.parse*` otherwise.
 		*/
-		const smolPrimordial = require_primordial$1().getSmolPrimordial();
+		const smolPrimordial = require_primordial().getSmolPrimordial();
 		const NumberCtor = Number;
 		const NumberEPSILON = Number.EPSILON;
 		const NumberMAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER;
@@ -1724,45 +1746,46 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const NumberIsSafeInteger = smolPrimordial?.numberIsSafeInteger ?? Number.isSafeInteger;
 		const NumberParseFloat = smolPrimordial?.numberParseFloat ?? Number.parseFloat;
 		const smolParseInt10 = smolPrimordial?.numberParseInt10;
-		/* c8 ignore start - smol fast-path branch only reachable on socket-btm smol Node binary */
-		const NumberParseInt = smolParseInt10 ? (s, radix) => radix === void 0 || radix === 10 ? smolParseInt10(s) : Number.parseInt(s, radix) : Number.parseInt;
+		const stockParseInt = Number.parseInt;
+		/* c8 ignore start - the smol Fast API binding ships only on socket-btm's smol Node binary, so this body cannot run under the stock-Node runner */
+		function smolNumberParseInt(s, radix) {
+			return radix === void 0 || radix === 10 ? smolParseInt10(s) : stockParseInt(s, radix);
+		}
 		/* c8 ignore stop */
+		const NumberParseInt = smolParseInt10 ? smolNumberParseInt : stockParseInt;
 		const NumberPrototypeToExponential = require_primordials_uncurry.uncurryThis(Number.prototype.toExponential);
 		const NumberPrototypeToFixed = require_primordials_uncurry.uncurryThis(Number.prototype.toFixed);
 		const NumberPrototypeToPrecision = require_primordials_uncurry.uncurryThis(Number.prototype.toPrecision);
 		const NumberPrototypeToString = require_primordials_uncurry.uncurryThis(Number.prototype.toString);
 		const NumberPrototypeValueOf = require_primordials_uncurry.uncurryThis(Number.prototype.valueOf);
-		exports$15.NumberCtor = NumberCtor;
-		exports$15.NumberEPSILON = NumberEPSILON;
-		exports$15.NumberIsFinite = NumberIsFinite;
-		exports$15.NumberIsInteger = NumberIsInteger;
-		exports$15.NumberIsNaN = NumberIsNaN;
-		exports$15.NumberIsSafeInteger = NumberIsSafeInteger;
-		exports$15.NumberMAX_SAFE_INTEGER = NumberMAX_SAFE_INTEGER;
-		exports$15.NumberMAX_VALUE = NumberMAX_VALUE;
-		exports$15.NumberMIN_SAFE_INTEGER = NumberMIN_SAFE_INTEGER;
-		exports$15.NumberMIN_VALUE = NumberMIN_VALUE;
-		exports$15.NumberNEGATIVE_INFINITY = NumberNEGATIVE_INFINITY;
-		exports$15.NumberPOSITIVE_INFINITY = NumberPOSITIVE_INFINITY;
-		exports$15.NumberParseFloat = NumberParseFloat;
-		exports$15.NumberParseInt = NumberParseInt;
-		exports$15.NumberPrototypeToExponential = NumberPrototypeToExponential;
-		exports$15.NumberPrototypeToFixed = NumberPrototypeToFixed;
-		exports$15.NumberPrototypeToPrecision = NumberPrototypeToPrecision;
-		exports$15.NumberPrototypeToString = NumberPrototypeToString;
-		exports$15.NumberPrototypeValueOf = NumberPrototypeValueOf;
+		exports.NumberCtor = NumberCtor;
+		exports.NumberEPSILON = NumberEPSILON;
+		exports.NumberIsFinite = NumberIsFinite;
+		exports.NumberIsInteger = NumberIsInteger;
+		exports.NumberIsNaN = NumberIsNaN;
+		exports.NumberIsSafeInteger = NumberIsSafeInteger;
+		exports.NumberMAX_SAFE_INTEGER = NumberMAX_SAFE_INTEGER;
+		exports.NumberMAX_VALUE = NumberMAX_VALUE;
+		exports.NumberMIN_SAFE_INTEGER = NumberMIN_SAFE_INTEGER;
+		exports.NumberMIN_VALUE = NumberMIN_VALUE;
+		exports.NumberNEGATIVE_INFINITY = NumberNEGATIVE_INFINITY;
+		exports.NumberPOSITIVE_INFINITY = NumberPOSITIVE_INFINITY;
+		exports.NumberParseFloat = NumberParseFloat;
+		exports.NumberParseInt = NumberParseInt;
+		exports.NumberPrototypeToExponential = NumberPrototypeToExponential;
+		exports.NumberPrototypeToFixed = NumberPrototypeToFixed;
+		exports.NumberPrototypeToPrecision = NumberPrototypeToPrecision;
+		exports.NumberPrototypeToString = NumberPrototypeToString;
+		exports.NumberPrototypeValueOf = NumberPrototypeValueOf;
+		exports.smolNumberParseInt = smolNumberParseInt;
 	}));
-	var import_url = require_url$1();
+	var import_url = require_url();
 	var import_number = require_number();
 	/**
 	* Check if string contains only whitespace characters.
 	*/
 	function isBlank(str) {
-		for (let i = 0, { length } = str; i < length; i += 1) {
-			const code = (0, import_string.StringPrototypeCharCodeAt)(str, i);
-			if (!(code === 32 || code === 9 || code === 10 || code === 11 || code === 12 || code === 13 || code === 160 || code === 5760 || code === 8192 || code === 8193 || code === 8194 || code === 8195 || code === 8196 || code === 8197 || code === 8198 || code === 8199 || code === 8200 || code === 8201 || code === 8202 || code === 8232 || code === 8233 || code === 8239 || code === 8287 || code === 12288 || code === 65279)) return false;
-		}
-		return true;
+		return (0, import_regexp.RegExpPrototypeTest)(/^\s*$/, str);
 	}
 	/**
 	* Check if value is a non-empty string.
@@ -1823,6 +1846,16 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		return fromIndex ? result + (0, import_string.StringPrototypeSlice)(str, fromIndex) : str;
 	}
+	function isUnicodeInjectionCharCode(code) {
+		return code === 8203 || code === 8204 || code === 8205 || code === 8206 || code === 8207 || code === 8234 || code === 8235 || code === 8236 || code === 8237 || code === 8238 || code === 8288 || code === 65279 || code === 65532 || code === 65533;
+	}
+	function isAsciiInjectionPrefix(code) {
+		if (code === 32 || code === 33 || code === 34 || code === 35 || code === 36 || code === 37 || code === 38 || code === 39 || code === 40 || code === 41 || code === 42 || code === 59) return true;
+		return false;
+	}
+	function isAsciiInjectionSuffix(code) {
+		return code === 60 || code === 61 || code === 62 || code === 63 || code === 91 || code === 92 || code === 93 || code === 96 || code === 123 || code === 124 || code === 125 || code === 126 || code === 127;
+	}
 	/**
 	* Test whether a character code is an injection-dangerous character.
 	*
@@ -1839,11 +1872,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*    (`0x7f`)
 	*/
 	function isInjectionCharCode(code) {
-		if (code <= 31) return true;
-		if (code === 32 || code === 33 || code === 34 || code === 35 || code === 36 || code === 37 || code === 38 || code === 39 || code === 40 || code === 41 || code === 42 || code === 59 || code === 60 || code === 61 || code === 62 || code === 63 || code === 91 || code === 92 || code === 93 || code === 96 || code === 123 || code === 124 || code === 125 || code === 126 || code === 127) return true;
-		if (code >= 128 && code <= 159) return true;
-		if (code === 8203 || code === 8204 || code === 8205 || code === 8206 || code === 8207 || code === 8234 || code === 8235 || code === 8236 || code === 8237 || code === 8238 || code === 8288 || code === 65279 || code === 65532 || code === 65533) return true;
-		return false;
+		return code <= 31 || isAsciiInjectionPrefix(code) || isAsciiInjectionSuffix(code) || code >= 128 && code <= 159 || isUnicodeInjectionCharCode(code);
 	}
 	/**
 	* Test whether a character code enables command execution.
@@ -1861,8 +1890,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (code <= 31 && code !== 9) return true;
 		if (code === 36 || code === 59 || code === 60 || code === 62 || code === 92 || code === 96 || code === 124 || code === 127) return true;
 		if (code >= 128 && code <= 159) return true;
-		if (code === 8203 || code === 8204 || code === 8205 || code === 8206 || code === 8207 || code === 8234 || code === 8235 || code === 8236 || code === 8237 || code === 8238 || code === 8288 || code === 65279 || code === 65532 || code === 65533) return true;
-		return false;
+		return isUnicodeInjectionCharCode(code);
 	}
 	/**
 	* Find the first command injection character in a string. Like
@@ -1997,7 +2025,8 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		let qualifiers;
 		for (const { 0: key, 1: value } of qualifiersToEntries(rawQualifiers)) {
 			if (typeof key !== "string") continue;
-			const trimmed = (0, import_string.StringPrototypeTrim)(typeof value === "string" ? value : typeof value === "number" || typeof value === "boolean" ? `${value}` : "");
+			const strValue = typeof value === "string" ? value : typeof value === "number" || typeof value === "boolean" ? `${value}` : "";
+			const trimmed = (0, import_string.StringPrototypeTrim)(strValue);
 			if (trimmed.length === 0) continue;
 			if (qualifiers === void 0) qualifiers = (0, import_object.ObjectCreate)(null);
 			qualifiers[(0, import_string.StringPrototypeToLowerCase)(key)] = trimmed;
@@ -2042,8 +2071,8 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (length === 2 && (0, import_string.StringPrototypeCharCodeAt)(segment, 0) === 46 && (0, import_string.StringPrototypeCharCodeAt)(segment, 1) === 46) return false;
 		return !isBlank(segment);
 	}
-	var require_json = /* @__PURE__ */ __commonJSMin(((exports$16) => {
-		Object.defineProperty(exports$16, Symbol.toStringTag, { value: "Module" });
+	var require_json = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		/**
 		* @file Safe references to `JSON.parse` / `JSON.stringify`. Captured at module
 		*   load so prototype-pollution attacks (e.g. monkey-patching `JSON.parse` to
@@ -2052,15 +2081,180 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		*/
 		const JSONParse = JSON.parse;
 		const JSONStringify = JSON.stringify;
-		exports$16.JSONParse = JSONParse;
-		exports$16.JSONStringify = JSONStringify;
+		exports.JSONParse = JSONParse;
+		exports.JSONStringify = JSONStringify;
 	}));
-	/**
-	* @file URL encoding functions for PURL components. Provides special handling
-	*   for names, namespaces, versions, qualifiers, and subpaths.
-	*/
-	var import_globals = (/* @__PURE__ */ __commonJSMin(((exports$17) => {
-		Object.defineProperty(exports$17, Symbol.toStringTag, { value: "Module" });
+	var require_math = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		/**
+		* @file Safe references to `Math` constants and methods. Methods prefer the
+		*   smol fast-path (`node:smol-primordial`) when available — V8 Fast API typed
+		*   implementations TurboFan inlines into JIT'd callers. Constants stay as the
+		*   stock `Math.X` since they are pre-computed scalar values with no fast-path
+		*   benefit.
+		*/
+		const smolPrimordial = require_primordial().getSmolPrimordial();
+		const MathE = Math.E;
+		const MathLN2 = Math.LN2;
+		const MathLN10 = Math.LN10;
+		const MathLOG2E = Math.LOG2E;
+		const MathLOG10E = Math.LOG10E;
+		const MathPI = Math.PI;
+		const MathSQRT1_2 = Math.SQRT1_2;
+		const MathSQRT2 = Math.SQRT2;
+		const MathAbs = smolPrimordial?.mathAbs ?? Math.abs;
+		const MathAcos = smolPrimordial?.mathAcos ?? Math.acos;
+		const MathAcosh = smolPrimordial?.mathAcosh ?? Math.acosh;
+		const MathAsin = smolPrimordial?.mathAsin ?? Math.asin;
+		const MathAsinh = smolPrimordial?.mathAsinh ?? Math.asinh;
+		const MathAtan = smolPrimordial?.mathAtan ?? Math.atan;
+		const MathAtan2 = smolPrimordial?.mathAtan2 ?? Math.atan2;
+		const MathAtanh = smolPrimordial?.mathAtanh ?? Math.atanh;
+		const MathCbrt = smolPrimordial?.mathCbrt ?? Math.cbrt;
+		const MathCeil = smolPrimordial?.mathCeil ?? Math.ceil;
+		const MathClz32 = smolPrimordial?.mathClz32 ?? Math.clz32;
+		const MathCos = smolPrimordial?.mathCos ?? Math.cos;
+		const MathCosh = smolPrimordial?.mathCosh ?? Math.cosh;
+		const MathExp = smolPrimordial?.mathExp ?? Math.exp;
+		const MathExpm1 = smolPrimordial?.mathExpm1 ?? Math.expm1;
+		const MathF16round = Math.f16round;
+		const MathFloor = smolPrimordial?.mathFloor ?? Math.floor;
+		const MathFround = smolPrimordial?.mathFround ?? Math.fround;
+		const MathHypot = smolPrimordial?.mathHypot ?? Math.hypot;
+		const MathImul = smolPrimordial?.mathImul ?? Math.imul;
+		const MathLog = smolPrimordial?.mathLog ?? Math.log;
+		const MathLog1p = smolPrimordial?.mathLog1p ?? Math.log1p;
+		const MathLog2 = smolPrimordial?.mathLog2 ?? Math.log2;
+		const MathLog10 = smolPrimordial?.mathLog10 ?? Math.log10;
+		const MathMax = Math.max;
+		const MathMin = Math.min;
+		const MathPow = smolPrimordial?.mathPow ?? Math.pow;
+		const MathRandom = Math.random;
+		const MathRound = smolPrimordial?.mathRound ?? Math.round;
+		const MathSign = smolPrimordial?.mathSign ?? Math.sign;
+		const MathSin = smolPrimordial?.mathSin ?? Math.sin;
+		const MathSinh = smolPrimordial?.mathSinh ?? Math.sinh;
+		const MathSqrt = smolPrimordial?.mathSqrt ?? Math.sqrt;
+		const MathTan = smolPrimordial?.mathTan ?? Math.tan;
+		const MathTanh = smolPrimordial?.mathTanh ?? Math.tanh;
+		const MathTrunc = smolPrimordial?.mathTrunc ?? Math.trunc;
+		exports.MathAbs = MathAbs;
+		exports.MathAcos = MathAcos;
+		exports.MathAcosh = MathAcosh;
+		exports.MathAsin = MathAsin;
+		exports.MathAsinh = MathAsinh;
+		exports.MathAtan = MathAtan;
+		exports.MathAtan2 = MathAtan2;
+		exports.MathAtanh = MathAtanh;
+		exports.MathCbrt = MathCbrt;
+		exports.MathCeil = MathCeil;
+		exports.MathClz32 = MathClz32;
+		exports.MathCos = MathCos;
+		exports.MathCosh = MathCosh;
+		exports.MathE = MathE;
+		exports.MathExp = MathExp;
+		exports.MathExpm1 = MathExpm1;
+		exports.MathF16round = MathF16round;
+		exports.MathFloor = MathFloor;
+		exports.MathFround = MathFround;
+		exports.MathHypot = MathHypot;
+		exports.MathImul = MathImul;
+		exports.MathLN10 = MathLN10;
+		exports.MathLN2 = MathLN2;
+		exports.MathLOG10E = MathLOG10E;
+		exports.MathLOG2E = MathLOG2E;
+		exports.MathLog = MathLog;
+		exports.MathLog10 = MathLog10;
+		exports.MathLog1p = MathLog1p;
+		exports.MathLog2 = MathLog2;
+		exports.MathMax = MathMax;
+		exports.MathMin = MathMin;
+		exports.MathPI = MathPI;
+		exports.MathPow = MathPow;
+		exports.MathRandom = MathRandom;
+		exports.MathRound = MathRound;
+		exports.MathSQRT1_2 = MathSQRT1_2;
+		exports.MathSQRT2 = MathSQRT2;
+		exports.MathSign = MathSign;
+		exports.MathSin = MathSin;
+		exports.MathSinh = MathSinh;
+		exports.MathSqrt = MathSqrt;
+		exports.MathTan = MathTan;
+		exports.MathTanh = MathTanh;
+		exports.MathTrunc = MathTrunc;
+	}));
+	var require_array = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_error = require_error();
+		const require_primordials_number = require_number();
+		const require_primordials_array = require_array$1();
+		const require_primordials_math = require_math();
+		/**
+		* @file Shims for the ES2023 change-array-by-copy methods, both Node 20.
+		*   Only the two the tree consumes are here: `toSorted` and `toReversed`.
+		*   Both produce a DENSE result. Reading a hole yields undefined rather than
+		*   propagating the hole, and `toSorted` places every undefined at the end
+		*   regardless of the comparator, which is the part a `[...arr].sort(cmp)`
+		*   rewrite gets right only by accident and a `filter(Boolean)` rewrite gets
+		*   wrong outright.
+		*/
+		const MAX_SAFE_LENGTH = 2 ** 53 - 1;
+		/**
+		* The native `Array.prototype.toReversed`, or undefined below Node 20.
+		*/
+		const arrayToReversedNative = typeof require_primordials_array.ArrayCtor.prototype.toReversed === "function" ? (arr) => arr.toReversed() : void 0;
+		/**
+		* `Array.prototype.toReversed` shim.
+		*
+		* Walks the source backwards by index rather than reversing in place, so the
+		* input is never mutated and the output is dense.
+		*/
+		function arrayToReversedShim(arr) {
+			const length = toLength(arr.length);
+			const out = new require_primordials_array.ArrayCtor(length);
+			for (let i = 0; i < length; i += 1) out[i] = arr[length - i - 1];
+			return out;
+		}
+		const arrayToReversed = arrayToReversedNative ?? arrayToReversedShim;
+		/**
+		* The native `Array.prototype.toSorted`, or undefined below Node 20.
+		*/
+		const arrayToSortedNative = typeof require_primordials_array.ArrayCtor.prototype.toSorted === "function" ? (arr, comparator) => arr.toSorted(comparator) : void 0;
+		/**
+		* `Array.prototype.toSorted` shim.
+		*
+		* The comparator is validated BEFORE any element is read, so a bad comparator
+		* throws on an empty array too. `sort` then supplies the rest of the observable
+		* contract: a stable order, and undefined last whatever the comparator says.
+		*/
+		function arrayToSortedShim(arr, comparator) {
+			if (comparator !== void 0 && typeof comparator !== "function") throw new require_primordials_error.TypeErrorCtor("The comparator must be a function or undefined");
+			const length = toLength(arr.length);
+			const out = new require_primordials_array.ArrayCtor(length);
+			for (let i = 0; i < length; i += 1) out[i] = arr[i];
+			return require_primordials_array.ArrayPrototypeSort(out, comparator);
+		}
+		const arrayToSorted = arrayToSortedNative ?? arrayToSortedShim;
+		/**
+		* The spec's ToLength: a length is clamped to a non-negative integer under
+		* 2^53-1. Without it a `length` of -1 or NaN reaches `new Array(length)` and
+		* throws a RangeError where the spec produces an empty array.
+		*/
+		function toLength(value) {
+			const n = require_primordials_number.NumberCtor(value);
+			if (require_primordials_number.NumberIsNaN(n) || n <= 0) return 0;
+			return require_primordials_math.MathMin(require_primordials_math.MathFloor(n), MAX_SAFE_LENGTH);
+		}
+		exports.arrayToReversed = arrayToReversed;
+		exports.arrayToReversedNative = arrayToReversedNative;
+		exports.arrayToReversedShim = arrayToReversedShim;
+		exports.arrayToSorted = arrayToSorted;
+		exports.arrayToSortedNative = arrayToSortedNative;
+		exports.arrayToSortedShim = arrayToSortedShim;
+		exports.toLength = toLength;
+	}));
+	var require_globals = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 		/**
 		* @file Safe references to top-level globals that don't fit a larger
 		*   primordials leaf — primitive constructors (`Boolean`, `BigInt`), `Proxy`,
@@ -2080,18 +2274,24 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const btoa = globalThis.btoa;
 		const decodeURIComponent = globalThis.decodeURIComponent;
 		const encodeURIComponent = globalThis.encodeURIComponent;
-		exports$17.BigIntCtor = BigIntCtor;
-		exports$17.BooleanCtor = BooleanCtor;
-		exports$17.InfinityValue = InfinityValue;
-		exports$17.NaNValue = NaNValue;
-		exports$17.ProxyCtor = ProxyCtor;
-		exports$17.SharedArrayBufferCtor = SharedArrayBufferCtor;
-		exports$17.atob = atob;
-		exports$17.btoa = btoa;
-		exports$17.decodeURIComponent = decodeURIComponent;
-		exports$17.encodeURIComponent = encodeURIComponent;
-		exports$17.globalThis = capturedGlobalThis;
-	})))();
+		exports.BigIntCtor = BigIntCtor;
+		exports.BooleanCtor = BooleanCtor;
+		exports.InfinityValue = InfinityValue;
+		exports.NaNValue = NaNValue;
+		exports.ProxyCtor = ProxyCtor;
+		exports.SharedArrayBufferCtor = SharedArrayBufferCtor;
+		exports.atob = atob;
+		exports.btoa = btoa;
+		exports.decodeURIComponent = decodeURIComponent;
+		exports.encodeURIComponent = encodeURIComponent;
+		exports.globalThis = capturedGlobalThis;
+	}));
+	/**
+	* @file URL encoding functions for PURL components. Provides special handling
+	*   for names, namespaces, versions, qualifiers, and subpaths.
+	*/
+	var import_array = require_array();
+	var import_globals = require_globals();
 	const encodeComponent = import_globals.encodeURIComponent;
 	const REUSED_SEARCH_PARAMS = new import_url.URLSearchParamsCtor();
 	const REUSED_SEARCH_PARAMS_KEY = "_";
@@ -2100,22 +2300,34 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* Encode package name component for URL.
 	*/
 	function encodeName(name) {
-		return isNonEmptyString(name) ? (0, import_string.StringPrototypeReplaceAll)(encodeComponent(name), "%3A", ":") : "";
+		return isNonEmptyString(name) ? (0, import_string.StringPrototypeReplaceAll)(encodePurlComponent(name), "%3A", ":") : "";
 	}
 	/**
 	* Encode package namespace component for URL.
 	*/
 	function encodeNamespace(namespace) {
-		return isNonEmptyString(namespace) ? (0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)(encodeComponent(namespace), "%3A", ":"), "%2F", "/") : "";
+		return isNonEmptyString(namespace) ? (0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)(encodePurlComponent(namespace), "%3A", ":"), "%2F", "/") : "";
+	}
+	function encodePurlComponent(value) {
+		return (0, import_string.StringPrototypeReplaceAll)(encodeComponent(value), /[!'()*]/g, (character) => {
+			switch (character) {
+				case "!": return "%21";
+				case "'": return "%27";
+				case "(": return "%28";
+				case ")": return "%29";
+				default: return "%2A";
+			}
+		});
 	}
 	/**
 	* Encode qualifier parameter key or value.
 	*/
 	function encodeQualifierParam(param) {
 		if (isNonEmptyString(param)) {
-			const value = prepareValueForSearchParams(param);
+			const value = param;
 			REUSED_SEARCH_PARAMS.set(REUSED_SEARCH_PARAMS_KEY, value);
-			return normalizeSearchParamsEncoding((0, import_string.StringPrototypeSlice)(REUSED_SEARCH_PARAMS.toString(), REUSED_SEARCH_PARAMS_OFFSET));
+			const search = REUSED_SEARCH_PARAMS.toString();
+			return normalizeSearchParamsEncoding((0, import_string.StringPrototypeSlice)(search, REUSED_SEARCH_PARAMS_OFFSET));
 		}
 		return "";
 	}
@@ -2124,11 +2336,11 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*/
 	function encodeQualifiers(qualifiers) {
 		if (isObject(qualifiers)) {
-			const qualifiersKeys = (0, import_array.ArrayPrototypeToSorted)((0, import_object.ObjectKeys)(qualifiers));
+			const qualifiersKeys = (0, import_array.arrayToSorted)((0, import_object.ObjectKeys)(qualifiers));
 			const searchParams = new import_url.URLSearchParamsCtor();
 			for (let i = 0, { length } = qualifiersKeys; i < length; i += 1) {
 				const key = qualifiersKeys[i];
-				const value = prepareValueForSearchParams(qualifiers[key]);
+				const value = String(qualifiers[key]);
 				searchParams.set(key, value);
 			}
 			return normalizeSearchParamsEncoding(searchParams.toString());
@@ -2139,13 +2351,13 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* Encode subpath component for URL.
 	*/
 	function encodeSubpath(subpath) {
-		return isNonEmptyString(subpath) ? (0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)(encodeComponent(subpath), "%2F", "/"), "%3A", ":") : "";
+		return isNonEmptyString(subpath) ? (0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)(encodePurlComponent(subpath), "%2F", "/"), "%3A", ":") : "";
 	}
 	/**
 	* Encode package version component for URL.
 	*/
 	function encodeVersion(version) {
-		return isNonEmptyString(version) ? (0, import_string.StringPrototypeReplaceAll)(encodeComponent(version), "%3A", ":") : "";
+		return isNonEmptyString(version) ? (0, import_string.StringPrototypeReplaceAll)(encodePurlComponent(version), "%3A", ":") : "";
 	}
 	/**
 	* Normalize `URLSearchParams` output for qualifier encoding.
@@ -2159,29 +2371,26 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* inside a value — they are not in the spec's no-encode set there.
 	*/
 	function normalizeSearchParamsEncoding(encoded) {
+		encoded = (0, import_string.StringPrototypeReplaceAll)(encoded, "*", "%2A");
 		if ((0, import_string.StringPrototypeIndexOf)(encoded, "%") === -1 && (0, import_string.StringPrototypeIndexOf)(encoded, "+") === -1) return encoded;
-		return (0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)(encoded, "%2520", "%20"), "+", "%2B"), "%3A", ":"), "%7E", "~");
-	}
-	/**
-	* Prepare string value for `URLSearchParams` encoding.
-	*/
-	function prepareValueForSearchParams(value) {
-		return (0, import_string.StringPrototypeReplaceAll)(String(value), " ", "%20");
+		return (0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)((0, import_string.StringPrototypeReplaceAll)(encoded, "+", "%20"), "%3A", ":"), "%7E", "~");
 	}
 	/**
 	* @file Helper function for creating namespace objects. Organizes helper
 	*   functions by property names with configurable defaults and sorting.
 	*/
 	/**
-	* Create namespace object organizing helpers by property names.
+	* Create namespace object organizing helpers by property names. Callers
+	* (PurlType, PurlComponent) each pass an open, growing key domain, so the
+	* generic namespace inverter below stays Record-typed rather than branded.
 	*/
 	function createHelpersNamespaceObject(helpers, options_ = {}) {
 		const { comparator, ...defaults } = {
 			__proto__: null,
 			...options_
 		};
-		const helperNames = (0, import_array.ArrayPrototypeToSorted)((0, import_object.ObjectKeys)(helpers));
-		const propNames = (0, import_array.ArrayPrototypeToSorted)([...new import_map_set.SetCtor((0, import_array.ArrayPrototypeFlatMap)((0, import_object.ObjectValues)(helpers), (helper) => (0, import_object.ObjectKeys)(helper)))], comparator);
+		const helperNames = (0, import_array.arrayToSorted)((0, import_object.ObjectKeys)(helpers));
+		const propNames = (0, import_array.arrayToSorted)([...new import_map_set.SetCtor((0, import_array$1.ArrayPrototypeFlatMap)((0, import_object.ObjectValues)(helpers), (helper) => (0, import_object.ObjectKeys)(helper)))], comparator);
 		const nsObject = (0, import_object.ObjectCreate)(null);
 		for (let i = 0, { length } = propNames; i < length; i += 1) {
 			const propName = propNames[i];
@@ -2350,6 +2559,13 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* @file Validation functions for PURL components. Ensures compliance with
 	*   Package URL specification requirements and constraints.
 	*/
+	function getQualifierKeys(qualifiersObj) {
+		const keysProperty = qualifiersObj["keys"];
+		return typeof keysProperty === "function" ? (0, import_reflect.ReflectApply)(keysProperty, qualifiersObj, []) : (0, import_object.ObjectKeys)(qualifiersObj);
+	}
+	function isPurlTypeCharacter(code) {
+		return code >= 48 && code <= 57 || code >= 65 && code <= 90 || code >= 97 && code <= 122 || code === 46 || code === 45;
+	}
 	/**
 	* Validate package name component.
 	*
@@ -2402,7 +2618,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (!validateStartsWithoutNumber("qualifier", key, opts)) return false;
 		for (let i = 0, { length } = key; i < length; i += 1) {
 			const code = (0, import_string.StringPrototypeCharCodeAt)(key, i);
-			if (!(code >= 48 && code <= 57 || code >= 65 && code <= 90 || code >= 97 && code <= 122 || code === 46 || code === 45 || code === 95)) {
+			if (!(isPurlTypeCharacter(code) || code === 95)) {
 				if (throws) throw new PurlError(`qualifier key "${key}" must match [a-z0-9.\\-_]`);
 				return false;
 			}
@@ -2418,13 +2634,12 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const opts = options;
 		const { throws = false } = opts ?? {};
 		if (qualifiers === null || qualifiers === void 0) return true;
-		if (typeof qualifiers !== "object" || (0, import_array.ArrayIsArray)(qualifiers)) {
+		if (typeof qualifiers !== "object" || (0, import_array$1.ArrayIsArray)(qualifiers)) {
 			if (throws) throw new PurlError("\"qualifiers\" must be a plain object");
 			return false;
 		}
 		const qualifiersObj = qualifiers;
-		const keysProperty = qualifiersObj["keys"];
-		const keysIterable = typeof keysProperty === "function" ? (0, import_reflect.ReflectApply)(keysProperty, qualifiersObj, []) : (0, import_object.ObjectKeys)(qualifiers);
+		const keysIterable = getQualifierKeys(qualifiersObj);
 		for (const key of keysIterable) {
 			if (typeof key !== "string") {
 				if (throws) throw new PurlError("qualifier key must be a string");
@@ -2432,18 +2647,21 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			}
 			if (!validateQualifierKey(key, opts)) return false;
 			const value = typeof qualifiersObj[key] === "string" ? qualifiersObj[key] : void 0;
-			if (value !== void 0) {
-				const MAX_QUALIFIER_VALUE_LENGTH = 65536;
-				if (value.length > MAX_QUALIFIER_VALUE_LENGTH) {
-					if (throws) throw new PurlError(`qualifier "${key}" value exceeds maximum length of ${MAX_QUALIFIER_VALUE_LENGTH} characters`);
-					return false;
-				}
-				const code = findCommandInjectionCharCode(value);
-				if (code !== -1) {
-					if (throws) throw new PurlInjectionError("purl", `qualifier "${key}"`, code, formatInjectionChar(code));
-					return false;
-				}
-			}
+			if (value !== void 0 && !validateQualifierValue(key, value, opts)) return false;
+		}
+		return true;
+	}
+	function validateQualifierValue(key, value, options) {
+		const { throws = false } = options ?? {};
+		const MAX_QUALIFIER_VALUE_LENGTH = 65536;
+		if (value.length > MAX_QUALIFIER_VALUE_LENGTH) {
+			if (throws) throw new PurlError(`qualifier "${key}" value exceeds maximum length of ${MAX_QUALIFIER_VALUE_LENGTH} characters`);
+			return false;
+		}
+		const code = findCommandInjectionCharCode(value);
+		if (code !== -1) {
+			if (throws) throw new PurlInjectionError("purl", `qualifier "${key}"`, code, formatInjectionChar(code));
+			return false;
 		}
 		return true;
 	}
@@ -2481,8 +2699,8 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (!validateRequired("type", type, opts) || !validateStrings("type", type, opts) || !validateStartsWithoutNumber("type", type, opts)) return false;
 		for (let i = 0, { length } = type; i < length; i += 1) {
 			const code = (0, import_string.StringPrototypeCharCodeAt)(type, i);
-			if (!(code >= 48 && code <= 57 || code >= 65 && code <= 90 || code >= 97 && code <= 122 || code === 46 || code === 45)) {
-				if (throws) throw new PurlError(`type "${type}" must match [A-Za-z0-9.\\-]`);
+			if (!isPurlTypeCharacter(code) || i === 0 && (code === 46 || code === 45)) {
+				if (throws) throw new PurlError(`type "${type}" must match [A-Za-z][A-Za-z0-9.\\-]*`);
 				return false;
 			}
 		}
@@ -2532,6 +2750,18 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		version: 3
 	};
 	/**
+	* Compare two component names for sorting.
+	*/
+	function componentComparator(compA, compB) {
+		return componentSortOrder(compA) - componentSortOrder(compB);
+	}
+	/**
+	* Get numeric sort order for component name.
+	*/
+	function componentSortOrder(comp) {
+		return componentSortOrderLookup[comp] ?? 8;
+	}
+	/**
 	* Encode PURL component value to string.
 	*/
 	function PurlComponentEncoder(comp) {
@@ -2548,18 +2778,6 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*/
 	function PurlComponentValidator(_comp, _options) {
 		return true;
-	}
-	/**
-	* Compare two component names for sorting.
-	*/
-	function componentComparator(compA, compB) {
-		return componentSortOrder(compA) - componentSortOrder(compB);
-	}
-	/**
-	* Get numeric sort order for component name.
-	*/
-	function componentSortOrder(comp) {
-		return componentSortOrderLookup[comp] ?? 8;
 	}
 	const PurlComponent = createHelpersNamespaceObject({
 		encode: {
@@ -2693,108 +2911,14 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		lowerName(purl);
 		return purl;
 	}
-	var require_math = /* @__PURE__ */ __commonJSMin(((exports$18) => {
-		Object.defineProperty(exports$18, Symbol.toStringTag, { value: "Module" });
-		/**
-		* @file Safe references to `Math` constants and methods. Methods prefer the
-		*   smol fast-path (`node:smol-primordial`) when available — V8 Fast API typed
-		*   implementations TurboFan inlines into JIT'd callers. Constants stay as the
-		*   stock `Math.X` since they are pre-computed scalar values with no fast-path
-		*   benefit.
-		*/
-		const smolPrimordial = require_primordial$1().getSmolPrimordial();
-		const MathE = Math.E;
-		const MathLN2 = Math.LN2;
-		const MathLN10 = Math.LN10;
-		const MathLOG2E = Math.LOG2E;
-		const MathLOG10E = Math.LOG10E;
-		const MathPI = Math.PI;
-		const MathSQRT1_2 = Math.SQRT1_2;
-		const MathSQRT2 = Math.SQRT2;
-		const MathAbs = smolPrimordial?.mathAbs ?? Math.abs;
-		const MathAcos = smolPrimordial?.mathAcos ?? Math.acos;
-		const MathAcosh = smolPrimordial?.mathAcosh ?? Math.acosh;
-		const MathAsin = smolPrimordial?.mathAsin ?? Math.asin;
-		const MathAsinh = smolPrimordial?.mathAsinh ?? Math.asinh;
-		const MathAtan = smolPrimordial?.mathAtan ?? Math.atan;
-		const MathAtan2 = smolPrimordial?.mathAtan2 ?? Math.atan2;
-		const MathAtanh = smolPrimordial?.mathAtanh ?? Math.atanh;
-		const MathCbrt = smolPrimordial?.mathCbrt ?? Math.cbrt;
-		const MathCeil = smolPrimordial?.mathCeil ?? Math.ceil;
-		const MathClz32 = smolPrimordial?.mathClz32 ?? Math.clz32;
-		const MathCos = smolPrimordial?.mathCos ?? Math.cos;
-		const MathCosh = smolPrimordial?.mathCosh ?? Math.cosh;
-		const MathExp = smolPrimordial?.mathExp ?? Math.exp;
-		const MathExpm1 = smolPrimordial?.mathExpm1 ?? Math.expm1;
-		const MathF16round = Math.f16round;
-		const MathFloor = smolPrimordial?.mathFloor ?? Math.floor;
-		const MathFround = smolPrimordial?.mathFround ?? Math.fround;
-		const MathHypot = smolPrimordial?.mathHypot ?? Math.hypot;
-		const MathImul = smolPrimordial?.mathImul ?? Math.imul;
-		const MathLog = smolPrimordial?.mathLog ?? Math.log;
-		const MathLog1p = smolPrimordial?.mathLog1p ?? Math.log1p;
-		const MathLog2 = smolPrimordial?.mathLog2 ?? Math.log2;
-		const MathLog10 = smolPrimordial?.mathLog10 ?? Math.log10;
-		const MathMax = Math.max;
-		const MathMin = Math.min;
-		const MathPow = smolPrimordial?.mathPow ?? Math.pow;
-		const MathRandom = Math.random;
-		const MathRound = smolPrimordial?.mathRound ?? Math.round;
-		const MathSign = smolPrimordial?.mathSign ?? Math.sign;
-		const MathSin = smolPrimordial?.mathSin ?? Math.sin;
-		const MathSinh = smolPrimordial?.mathSinh ?? Math.sinh;
-		const MathSqrt = smolPrimordial?.mathSqrt ?? Math.sqrt;
-		const MathTan = smolPrimordial?.mathTan ?? Math.tan;
-		const MathTanh = smolPrimordial?.mathTanh ?? Math.tanh;
-		const MathTrunc = smolPrimordial?.mathTrunc ?? Math.trunc;
-		exports$18.MathAbs = MathAbs;
-		exports$18.MathAcos = MathAcos;
-		exports$18.MathAcosh = MathAcosh;
-		exports$18.MathAsin = MathAsin;
-		exports$18.MathAsinh = MathAsinh;
-		exports$18.MathAtan = MathAtan;
-		exports$18.MathAtan2 = MathAtan2;
-		exports$18.MathAtanh = MathAtanh;
-		exports$18.MathCbrt = MathCbrt;
-		exports$18.MathCeil = MathCeil;
-		exports$18.MathClz32 = MathClz32;
-		exports$18.MathCos = MathCos;
-		exports$18.MathCosh = MathCosh;
-		exports$18.MathE = MathE;
-		exports$18.MathExp = MathExp;
-		exports$18.MathExpm1 = MathExpm1;
-		exports$18.MathF16round = MathF16round;
-		exports$18.MathFloor = MathFloor;
-		exports$18.MathFround = MathFround;
-		exports$18.MathHypot = MathHypot;
-		exports$18.MathImul = MathImul;
-		exports$18.MathLN10 = MathLN10;
-		exports$18.MathLN2 = MathLN2;
-		exports$18.MathLOG10E = MathLOG10E;
-		exports$18.MathLOG2E = MathLOG2E;
-		exports$18.MathLog = MathLog;
-		exports$18.MathLog10 = MathLog10;
-		exports$18.MathLog1p = MathLog1p;
-		exports$18.MathLog2 = MathLog2;
-		exports$18.MathMax = MathMax;
-		exports$18.MathMin = MathMin;
-		exports$18.MathPI = MathPI;
-		exports$18.MathPow = MathPow;
-		exports$18.MathRandom = MathRandom;
-		exports$18.MathRound = MathRound;
-		exports$18.MathSQRT1_2 = MathSQRT1_2;
-		exports$18.MathSQRT2 = MathSQRT2;
-		exports$18.MathSign = MathSign;
-		exports$18.MathSin = MathSin;
-		exports$18.MathSinh = MathSinh;
-		exports$18.MathSqrt = MathSqrt;
-		exports$18.MathTan = MathTan;
-		exports$18.MathTanh = MathTanh;
-		exports$18.MathTrunc = MathTrunc;
-	}));
-	var require_buffer$1 = /* @__PURE__ */ __commonJSMin(((exports$19) => {
-		Object.defineProperty(exports$19, Symbol.toStringTag, { value: "Module" });
-		const require_primordials_uncurry = require_uncurry$1();
+	function brewNormalize(purl) {
+		lowerNamespace(purl);
+		lowerName(purl);
+		return purl;
+	}
+	var require_buffer = /* @__PURE__ */ __commonJSMin(((exports) => {
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		const require_primordials_uncurry = require_uncurry();
 		/**
 		* @file Safe references to Node's `Buffer` global. `Buffer` is a Node-only
 		*   global; in browsers and in Deno without a compatibility shim the captured
@@ -2814,17 +2938,17 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const BufferPrototypeSlice = BufferCtor ? require_primordials_uncurry.uncurryThis(BufferCtor.prototype.slice) : void 0;
 		const BufferPrototypeToString = BufferCtor ? require_primordials_uncurry.uncurryThis(BufferCtor.prototype.toString) : void 0;
 		/* c8 ignore stop */
-		exports$19.BufferAlloc = BufferAlloc;
-		exports$19.BufferAllocUnsafe = BufferAllocUnsafe;
-		exports$19.BufferAllocUnsafeSlow = BufferAllocUnsafeSlow;
-		exports$19.BufferByteLength = BufferByteLength;
-		exports$19.BufferConcat = BufferConcat;
-		exports$19.BufferCtor = BufferCtor;
-		exports$19.BufferFrom = BufferFrom;
-		exports$19.BufferIsBuffer = BufferIsBuffer;
-		exports$19.BufferIsEncoding = BufferIsEncoding;
-		exports$19.BufferPrototypeSlice = BufferPrototypeSlice;
-		exports$19.BufferPrototypeToString = BufferPrototypeToString;
+		exports.BufferAlloc = BufferAlloc;
+		exports.BufferAllocUnsafe = BufferAllocUnsafe;
+		exports.BufferAllocUnsafeSlow = BufferAllocUnsafeSlow;
+		exports.BufferByteLength = BufferByteLength;
+		exports.BufferConcat = BufferConcat;
+		exports.BufferCtor = BufferCtor;
+		exports.BufferFrom = BufferFrom;
+		exports.BufferIsBuffer = BufferIsBuffer;
+		exports.BufferIsEncoding = BufferIsEncoding;
+		exports.BufferPrototypeSlice = BufferPrototypeSlice;
+		exports.BufferPrototypeToString = BufferPrototypeToString;
 	}));
 	/**
 	* Validate Cargo package URL. Cargo packages must not have a `namespace`.
@@ -2939,14 +3063,13 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		return purl;
 	}
 	/**
-	* Validate CPAN package URL. CPAN `namespace` (author/publisher ID) is
-	* required and must be uppercase; `name` is a distribution name and must not
-	* contain the module-style `::` separator.
+	* Validate CPAN package URL. CPAN `namespace` (author/publisher ID) is optional
+	* and must be uppercase when present; `name` is a distribution name and must
+	* not contain the module-style `::` separator.
 	*/
 	function cpanValidate(purl, options) {
 		const { throws = false } = options ?? {};
 		const { namespace } = purl;
-		if (!validateRequiredByType("cpan", "namespace", namespace, { throws })) return false;
 		if (namespace && namespace !== (0, import_string.StringPrototypeToUpperCase)(namespace)) {
 			if (throws) throw new PurlError("cpan \"namespace\" component must be UPPERCASE");
 			return false;
@@ -3020,6 +3143,10 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*/
 	function normalize$18(purl) {
 		return purl;
+	}
+	function gitValidate(purl, options) {
+		const { throws = false } = options ?? {};
+		return validateRequiredByType("git", "namespace", purl.namespace, { throws }) && validateNoInjectionByType("git", "namespace", purl.namespace, { throws }) && validateNoInjectionByType("git", "name", purl.name, { throws });
 	}
 	/**
 	* @file GitHub PURL normalization and validation.
@@ -3179,11 +3306,17 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* @file Hugging Face PURL normalization.
 	*   https://github.com/package-url/purl-spec/blob/main/PURL-TYPES.rst#huggingface.
 	*/
-	/**
-	* Normalize Hugging Face package URL. Lowercases `version` only.
-	*/
+	function huggingfaceValidate(purl, options) {
+		const { throws = false } = options ?? {};
+		const repositoryType = purl.qualifiers?.["type"];
+		if (repositoryType !== void 0 && repositoryType !== "model" && repositoryType !== "dataset" && repositoryType !== "space") {
+			if (throws) throw new PurlError("huggingface \"type\" qualifier must be model, dataset, or space");
+			return false;
+		}
+		return validateNoInjectionByType("huggingface", "namespace", purl.namespace, { throws }) && validateNoInjectionByType("huggingface", "name", purl.name, { throws });
+	}
 	function normalize$14(purl) {
-		lowerVersion(purl);
+		if (purl.version && (0, import_regexp.RegExpPrototypeTest)(/^[\da-fA-F]{40}$/, purl.version)) lowerVersion(purl);
 		return purl;
 	}
 	/**
@@ -3272,8 +3405,8 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		if (repoUrl !== void 0 && (0, import_string.StringPrototypeIncludes)(repoUrl, "databricks")) lowerName(purl);
 		return purl;
 	}
-	var require_legacy_names = /* @__PURE__ */ __commonJSMin(((exports$20, module$2) => {
-		module$2.exports = [
+	var require_legacy_names = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = [
 			"@antoinerey/comp-Fetch",
 			"@antoinerey/comp-VideoPlayer",
 			"@beisen/Accordion",
@@ -6291,46 +6424,16 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		const id = getNpmId(purl);
 		const code0 = (0, import_string.StringPrototypeCharCodeAt)(id, 0);
 		const compName = hasNs ? "namespace" : "name";
-		if (code0 === 46) {
-			if (throws) throw new PurlError(`npm "${compName}" component cannot start with a period`);
-			return false;
-		}
-		if (code0 === 95) {
-			if (throws) throw new PurlError(`npm "${compName}" component cannot start with an underscore`);
-			return false;
-		}
-		/* v8 ignore start -- Unreachable: space chars are caught by injection validator above. */
-		if ((0, import_string.StringPrototypeTrim)(name) !== name) {
-			if (throws) throw new PurlError("npm \"name\" component cannot contain leading or trailing spaces");
-			return false;
-		}
-		/* v8 ignore stop */
-		if (encodeComponent(name) !== name) {
-			if (throws) throw new PurlError(`npm "name" component can only contain URL-friendly characters`);
-			return false;
-		}
-		if (hasNs) {
-			/* v8 ignore start -- Unreachable: space chars are caught by injection validator above. */
-			if ((namespace !== void 0 ? (0, import_string.StringPrototypeTrim)(namespace) : namespace) !== namespace) {
-				if (throws) throw new PurlError("npm \"namespace\" component cannot contain leading or trailing spaces");
-				return false;
-			}
-			/* v8 ignore stop */
-			if (code0 !== 64) {
-				if (throws) throw new PurlError(`npm "namespace" component must start with an "@" character`);
-				return false;
-			}
-			const namespaceWithoutAtSign = (0, import_string.StringPrototypeSlice)(namespace, 1);
-			if (encodeComponent(namespaceWithoutAtSign) !== namespaceWithoutAtSign) {
-				if (throws) throw new PurlError(`npm "namespace" component can only contain URL-friendly characters`);
-				return false;
-			}
-		}
+		if (!validateNpmName(name, code0, compName, { throws })) return false;
+		if (hasNs && !validateNpmNamespace(namespace, code0, { throws })) return false;
 		const loweredId = (0, import_string.StringPrototypeToLowerCase)(id);
 		if (loweredId === "favicon.ico" || loweredId === "node_modules") {
 			if (throws) throw new PurlError(`npm "${compName}" component of "${loweredId}" is not allowed`);
 			return false;
 		}
+		return validateModernNpmName(id, loweredId, name, { throws });
+	}
+	function validateModernNpmName(id, loweredId, name, { throws }) {
 		if (!isNpmLegacyName(id)) {
 			if (id.length > 214) {
 				if (throws)
@@ -6354,6 +6457,45 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 				throw new PurlError("npm \"name\" component can not be a core module name");
 				return false;
 			}
+		}
+		return true;
+	}
+	function validateNpmName(name, code0, compName, { throws }) {
+		if (code0 === 46) {
+			if (throws) throw new PurlError(`npm "${compName}" component cannot start with a period`);
+			return false;
+		}
+		if (code0 === 95) {
+			if (throws) throw new PurlError(`npm "${compName}" component cannot start with an underscore`);
+			return false;
+		}
+		/* v8 ignore start -- Unreachable: space chars are caught by injection validator above. */
+		if ((0, import_string.StringPrototypeTrim)(name) !== name) {
+			if (throws) throw new PurlError("npm \"name\" component cannot contain leading or trailing spaces");
+			return false;
+		}
+		/* v8 ignore stop */
+		if (encodeComponent(name) !== name) {
+			if (throws) throw new PurlError(`npm "name" component can only contain URL-friendly characters`);
+			return false;
+		}
+		return true;
+	}
+	function validateNpmNamespace(namespace, code0, { throws }) {
+		/* v8 ignore start -- Unreachable: space chars are caught by injection validator above. */
+		if ((namespace !== void 0 ? (0, import_string.StringPrototypeTrim)(namespace) : namespace) !== namespace) {
+			if (throws) throw new PurlError("npm \"namespace\" component cannot contain leading or trailing spaces");
+			return false;
+		}
+		/* v8 ignore stop */
+		if (code0 !== 64) {
+			if (throws) throw new PurlError(`npm "namespace" component must start with an "@" character`);
+			return false;
+		}
+		const namespaceWithoutAtSign = (0, import_string.StringPrototypeSlice)(namespace, 1);
+		if (encodeComponent(namespaceWithoutAtSign) !== namespaceWithoutAtSign) {
+			if (throws) throw new PurlError(`npm "namespace" component can only contain URL-friendly characters`);
+			return false;
 		}
 		return true;
 	}
@@ -6644,12 +6786,6 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*   `name`, `version` normalization and validation.
 	*/
 	/**
-	* Default normalizer for PURL types without specific normalization rules.
-	*/
-	function PurlTypNormalizer(purl) {
-		return purl;
-	}
-	/**
 	* Default validator for PURL types without specific validation rules. Rejects
 	* injection characters in `name` and `namespace` components. This ensures all
 	* types get injection protection by default, and that includes any newly added
@@ -6672,12 +6808,19 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		}
 		return true;
 	}
+	/**
+	* Default normalizer for PURL types without specific normalization rules.
+	*/
+	function PurlTypNormalizer(purl) {
+		return purl;
+	}
 	const PurlType = createHelpersNamespaceObject({
 		normalize: {
 			alpm: normalize$27,
 			apk: normalize$26,
 			bitbucket: normalize$25,
 			bitnami: normalize$24,
+			brew: brewNormalize,
 			"chrome-extension": normalize$23,
 			composer: normalize$22,
 			conda: normalize$21,
@@ -6715,11 +6858,13 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			cran: cranValidate,
 			docker: dockerValidate,
 			gem: gemValidate,
+			git: gitValidate,
 			github: githubValidate,
 			gitlab: gitlabValidate,
 			golang: golangValidate,
 			hackage: hackageValidate,
 			hex: hexValidate,
+			huggingface: huggingfaceValidate,
 			julia: juliaValidate,
 			maven: mavenValidate,
 			mlflow: mlflowValidate,
@@ -6914,7 +7059,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			for (let i = 0; i < results.length; i++) {
 				const result = results[i];
 				if (result.isErr()) return result;
-				(0, import_array.ArrayPrototypePush)(values, result.value);
+				(0, import_array$1.ArrayPrototypePush)(values, result.value);
 			}
 			return ok(values);
 		},
@@ -7040,17 +7185,17 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* empty segments that must be removed.
 	*/
 	function filterSegments(pathname) {
-		return (0, import_array.ArrayPrototypeFilter)((0, import_string.StringPrototypeSplit)(pathname, "/"), (s) => s.length > 0);
+		return (0, import_array$1.ArrayPrototypeFilter)((0, import_string.StringPrototypeSplit)(pathname, "/"), (s) => s.length > 0);
 	}
 	/**
 	* Safely construct a `PackageURL`, returning `undefined` if construction fails.
 	*/
-	function tryCreatePurl(type, namespace, name, version) {
+	function tryCreatePurl(type, namespace, name, version, qualifiers) {
 		/* v8 ignore start -- PackageURL is always registered at module load time. */
 		if (!cachedPackageURL$1) return;
 		/* v8 ignore stop */
 		try {
-			return new cachedPackageURL$1(type, namespace, name, version, void 0, void 0);
+			return new cachedPackageURL$1(type, namespace, name, version, qualifiers, void 0);
 		} catch {
 			/* v8 ignore start -- Defensive: validation error in PackageURL constructor. */
 			return;
@@ -7281,13 +7426,14 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	function fromMavenSiteUrl(url) {
 		const segments = filterSegments(url.pathname);
 		if (segments.length < 4 || segments[0] !== "maven2") return;
-		const parts = (0, import_array.ArrayPrototypeSlice)(segments, 1);
+		const parts = (0, import_array$1.ArrayPrototypeSlice)(segments, 1);
 		/* v8 ignore start -- Defensive: the length>=4 guard above ensures parts>=3. */
 		if (parts.length < 3) return;
 		/* v8 ignore stop */
 		const version = parts[parts.length - 1];
 		const name = parts[parts.length - 2];
-		const namespace = (0, import_array.ArrayPrototypeJoin)((0, import_array.ArrayPrototypeSlice)(parts, 0, -2), ".");
+		const groupParts = (0, import_array$1.ArrayPrototypeSlice)(parts, 0, -2);
+		const namespace = (0, import_array$1.ArrayPrototypeJoin)(groupParts, ".");
 		/* v8 ignore start -- Defensive: filterSegments yields non-empty segments. */
 		if (!namespace || !name) return;
 		/* v8 ignore stop */
@@ -7405,6 +7551,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	* Parse GitHub URLs (`github.com`).
 	*
 	* Handles: - `/owner/repo` - `/owner/repo/tree/ref` - `/owner/repo/commit/sha`
+	*
 	* - `/owner/repo/releases/tag/tagname`
 	*/
 	function fromGitHubUrl(url) {
@@ -7633,8 +7780,6 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*/
 	const HUGGINGFACE_RESERVED = (0, import_object.ObjectFreeze)(new import_map_set.SetCtor([
 		"docs",
-		"spaces",
-		"datasets",
 		"tasks",
 		"blog",
 		"pricing",
@@ -7645,14 +7790,19 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	]));
 	function fromHuggingfaceUrl(url) {
 		const segments = filterSegments(url.pathname);
-		if (segments.length < 2) return;
+		const repositoryType = segments[0] === "datasets" ? "dataset" : segments[0] === "spaces" ? "space" : void 0;
+		const offset = repositoryType ? 1 : 0;
+		if (segments.length < offset + 2) return;
 		if (HUGGINGFACE_RESERVED.has(segments[0])) return;
-		const namespace = segments[0];
-		const name = segments[1];
-		let version;
-		if (segments[2] === "tree" && segments[3]) version = segments[3];
-		else if (segments[2] === "commit" && segments[3]) version = segments[3];
-		return tryCreatePurl("huggingface", namespace, name, version);
+		try {
+			const namespace = (0, import_globals.decodeURIComponent)(segments[offset]);
+			const name = (0, import_globals.decodeURIComponent)(segments[offset + 1]);
+			const action = segments[offset + 2];
+			const revision = segments[offset + 3];
+			return tryCreatePurl("huggingface", namespace, name, revision && (action === "blob" || action === "commit" || action === "resolve" || action === "tree") ? (0, import_globals.decodeURIComponent)(revision) : void 0, repositoryType ? { type: repositoryType } : void 0);
+		} catch {
+			return;
+		}
 	}
 	/**
 	* Parse LuaRocks URLs (`luarocks.org`). Pattern: `/modules/namespace/name`,
@@ -7763,6 +7913,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	const REPOSITORY_URL_TYPES = (0, import_object.ObjectFreeze)(new import_map_set.SetCtor([
 		"bioconductor",
 		"bitbucket",
+		"brew",
 		"cargo",
 		"chrome",
 		"clojars",
@@ -7780,7 +7931,6 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		"golang",
 		"hackage",
 		"hex",
-		"homebrew",
 		"huggingface",
 		"luarocks",
 		"maven",
@@ -7802,6 +7952,263 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		fromGolangDownloadUrl,
 		fromCargoDownloadUrl
 	]);
+	const DOWNLOAD_URL_FACTORIES = (0, import_object.ObjectFreeze)(new import_map_set.MapCtor([
+		["npm", {
+			type: "tarball",
+			getUrl({ name, namespace, version }) {
+				return `https://registry.npmjs.org/${namespace ? `${namespace}/${name}` : name}/-/${name}-${version}.tgz`;
+			}
+		}],
+		["pypi", {
+			type: "wheel",
+			getUrl({ name }) {
+				return `https://pypi.org/simple/${name}/`;
+			}
+		}],
+		["maven", {
+			type: "jar",
+			getUrl({ name, namespace, version }) {
+				if (!namespace) return;
+				return `https://repo1.maven.org/maven2/${(0, import_string.StringPrototypeReplace)(namespace, /\./g, "/")}/${name}/${version}/${name}-${version}.jar`;
+			}
+		}],
+		["gem", {
+			type: "gem",
+			getUrl({ name, version }) {
+				return `https://rubygems.org/downloads/${name}-${version}.gem`;
+			}
+		}],
+		["cargo", {
+			type: "tarball",
+			getUrl({ name, version }) {
+				return `https://crates.io/api/v1/crates/${name}/${version}/download`;
+			}
+		}],
+		["nuget", {
+			type: "zip",
+			getUrl({ name, version }) {
+				return `https://nuget.org/packages/${name}/${version}/download`;
+			}
+		}],
+		["composer", {
+			type: "other",
+			getUrl({ name, namespace }) {
+				if (!namespace) return;
+				return `https://repo.packagist.org/p2/${namespace}/${name}.json`;
+			}
+		}],
+		["hex", {
+			type: "tarball",
+			getUrl({ name, version }) {
+				return `https://repo.hex.pm/tarballs/${name}-${version}.tar`;
+			}
+		}],
+		["pub", {
+			type: "tarball",
+			getUrl({ name, version }) {
+				return `https://pub.dev/packages/${name}/versions/${version}.tar.gz`;
+			}
+		}],
+		["conda", {
+			type: "tarball",
+			getUrl({ name, version, purl }) {
+				return `https://anaconda.org/${purl["qualifiers"]?.["channel"] ?? "conda-forge"}/${name}/${version}/download`;
+			}
+		}],
+		["golang", {
+			type: "zip",
+			getUrl({ name, namespace, version }) {
+				if (!namespace || !name) return;
+				return `https://proxy.golang.org/${encodeGolangProxyPath(namespace)}/${encodeGolangProxyPath(name)}/@v/${encodeGolangProxyPath(version)}.zip`;
+			}
+		}]
+	]));
+	const REPOSITORY_URL_FACTORIES = (0, import_object.ObjectFreeze)(new import_map_set.MapCtor([
+		["bioconductor", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://bioconductor.org/packages/${name}`;
+			}
+		}],
+		["bitbucket", {
+			type: "git",
+			getUrl({ name, namespace, version }) {
+				if (!namespace) return;
+				return version ? `https://bitbucket.org/${namespace}/${name}/src/${version}` : `https://bitbucket.org/${namespace}/${name}`;
+			}
+		}],
+		["cargo", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://crates.io/crates/${name}`;
+			}
+		}],
+		["chrome", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://chromewebstore.google.com/detail/${name}`;
+			}
+		}],
+		["clojars", {
+			type: "web",
+			getUrl({ name, namespace }) {
+				return `https://clojars.org/${namespace ? `${namespace}/` : ""}${name}`;
+			}
+		}],
+		["cocoapods", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://cocoapods.org/pods/${name}`;
+			}
+		}],
+		["composer", {
+			type: "web",
+			getUrl({ name, namespace }) {
+				return `https://packagist.org/packages/${namespace ? `${namespace}/` : ""}${name}`;
+			}
+		}],
+		["conan", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://conan.io/center/recipes/${name}`;
+			}
+		}],
+		["conda", {
+			type: "web",
+			getUrl({ name, purl }) {
+				return `https://anaconda.org/${purl["qualifiers"]?.["channel"] ?? "conda-forge"}/${name}`;
+			}
+		}],
+		["cpan", {
+			type: "web",
+			getUrl({ name, namespace, version }) {
+				return namespace && version ? `https://metacpan.org/release/${namespace}/${name}-${version}` : `https://metacpan.org/dist/${name}`;
+			}
+		}],
+		["deno", {
+			type: "web",
+			getUrl({ name, version }) {
+				return version ? `https://deno.land/x/${name}@${version}` : `https://deno.land/x/${name}`;
+			}
+		}],
+		["docker", {
+			type: "web",
+			getUrl({ name, namespace, version }) {
+				const versionSuffix = version ? `?tab=tags&name=${version}` : "";
+				if (!namespace || namespace === "library") return `https://hub.docker.com/_/${name}${versionSuffix}`;
+				return `https://hub.docker.com/r/${namespace}/${name}${versionSuffix}`;
+			}
+		}],
+		["elm", {
+			type: "web",
+			getUrl({ name, namespace, version }) {
+				if (!namespace) return;
+				return version ? `https://package.elm-lang.org/packages/${namespace}/${name}/${version}` : `https://package.elm-lang.org/packages/${namespace}/${name}/latest`;
+			}
+		}],
+		["gem", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://rubygems.org/gems/${name}`;
+			}
+		}],
+		["github", {
+			type: "git",
+			getUrl({ name, namespace, version }) {
+				if (!namespace) return;
+				return version ? `https://github.com/${namespace}/${name}/tree/${version}` : `https://github.com/${namespace}/${name}`;
+			}
+		}],
+		["gitlab", {
+			type: "git",
+			getUrl({ name, namespace }) {
+				if (!namespace) return;
+				return `https://gitlab.com/${namespace}/${name}`;
+			}
+		}],
+		["golang", {
+			type: "web",
+			getUrl({ name, namespace, version }) {
+				if (!namespace) return;
+				return version ? `https://pkg.go.dev/${namespace}/${name}@${version}` : `https://pkg.go.dev/${namespace}/${name}`;
+			}
+		}],
+		["hackage", {
+			type: "web",
+			getUrl({ name, version }) {
+				return version ? `https://hackage.haskell.org/package/${name}-${version}` : `https://hackage.haskell.org/package/${name}`;
+			}
+		}],
+		["hex", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://hex.pm/packages/${name}`;
+			}
+		}],
+		["brew", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://formulae.brew.sh/formula/${name}`;
+			}
+		}],
+		["huggingface", {
+			type: "web",
+			getUrl({ name, namespace, purl }) {
+				const repositoryType = purl.qualifiers?.["type"];
+				return `https://huggingface.co/${repositoryType === "dataset" ? "datasets/" : repositoryType === "space" ? "spaces/" : ""}${namespace ? `${(0, import_globals.encodeURIComponent)(namespace)}/` : ""}${(0, import_globals.encodeURIComponent)(name)}`;
+			}
+		}],
+		["luarocks", {
+			type: "web",
+			getUrl({ name, namespace }) {
+				return `https://luarocks.org/modules/${namespace ? `${namespace}/` : ""}${name}`;
+			}
+		}],
+		["maven", {
+			type: "web",
+			getUrl({ name, namespace, version }) {
+				if (!namespace) return;
+				return version ? `https://search.maven.org/artifact/${namespace}/${name}/${version}/jar` : `https://search.maven.org/artifact/${namespace}/${name}`;
+			}
+		}],
+		["npm", {
+			type: "web",
+			getUrl({ name, namespace, version }) {
+				return version ? `https://www.npmjs.com/package/${namespace ? `${namespace}/` : ""}${name}/v/${version}` : `https://www.npmjs.com/package/${namespace ? `${namespace}/` : ""}${name}`;
+			}
+		}],
+		["nuget", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://nuget.org/packages/${name}/`;
+			}
+		}],
+		["pub", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://pub.dev/packages/${name}`;
+			}
+		}],
+		["pypi", {
+			type: "web",
+			getUrl({ name }) {
+				return `https://pypi.org/project/${name}/`;
+			}
+		}],
+		["swift", {
+			type: "git",
+			getUrl({ name, namespace }) {
+				if (!namespace) return;
+				return `https://github.com/${namespace}/${name}`;
+			}
+		}],
+		["vscode", {
+			type: "web",
+			getUrl({ name, namespace }) {
+				return `https://marketplace.visualstudio.com/items?itemName=${namespace ? `${namespace}.` : ""}${name}`;
+			}
+		}]
+	]));
 	/**
 	* Parse a package distribution URL or path into a `PackageURL`, trying each
 	* ecosystem's distribution parser in turn. Such a path is a registry artifact
@@ -8114,59 +8521,18 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		static toDownloadUrl(purl) {
 			const { name, namespace, type, version } = purl;
 			if (!version) return;
-			switch (type) {
-				case "npm": return {
-					type: "tarball",
-					url: `https://registry.npmjs.org/${namespace ? `${namespace}/${name}` : name}/-/${name}-${version}.tgz`
-				};
-				case "pypi": return {
-					type: "wheel",
-					url: `https://pypi.org/simple/${name}/`
-				};
-				case "maven":
-					if (!namespace) return;
-					return {
-						type: "jar",
-						url: `https://repo1.maven.org/maven2/${(0, import_string.StringPrototypeReplace)(namespace, /\./g, "/")}/${name}/${version}/${name}-${version}.jar`
-					};
-				case "gem": return {
-					type: "gem",
-					url: `https://rubygems.org/downloads/${name}-${version}.gem`
-				};
-				case "cargo": return {
-					type: "tarball",
-					url: `https://crates.io/api/v1/crates/${name}/${version}/download`
-				};
-				case "nuget": return {
-					type: "zip",
-					url: `https://nuget.org/packages/${name}/${version}/download`
-				};
-				case "composer":
-					if (!namespace) return;
-					return {
-						type: "other",
-						url: `https://repo.packagist.org/p2/${namespace}/${name}.json`
-					};
-				case "hex": return {
-					type: "tarball",
-					url: `https://repo.hex.pm/tarballs/${name}-${version}.tar`
-				};
-				case "pub": return {
-					type: "tarball",
-					url: `https://pub.dev/packages/${name}/versions/${version}.tar.gz`
-				};
-				case "conda": return {
-					type: "tarball",
-					url: `https://anaconda.org/${purl["qualifiers"]?.["channel"] ?? "conda-forge"}/${name}/${version}/download`
-				};
-				case "golang":
-					if (!namespace || !name) return;
-					return {
-						type: "zip",
-						url: `https://proxy.golang.org/${encodeGolangProxyPath(namespace)}/${encodeGolangProxyPath(name)}/@v/${encodeGolangProxyPath(version)}.zip`
-					};
-				default: return;
-			}
+			const factory = DOWNLOAD_URL_FACTORIES.get(type);
+			const url = factory?.getUrl({
+				name,
+				namespace,
+				version,
+				purl
+			});
+			if (url === void 0) return;
+			return {
+				type: factory.type,
+				url
+			};
 		}
 		/**
 		* Convert a `PackageURL` to a repository URL if possible.
@@ -8178,149 +8544,21 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		static toRepositoryUrl(purl) {
 			const { name, namespace, type } = purl;
 			const { version } = purl;
-			switch (type) {
-				case "bioconductor": return {
-					type: "web",
-					url: `https://bioconductor.org/packages/${name}`
-				};
-				case "bitbucket":
-					if (!namespace) return;
-					return {
-						type: "git",
-						url: version ? `https://bitbucket.org/${namespace}/${name}/src/${version}` : `https://bitbucket.org/${namespace}/${name}`
-					};
-				case "cargo": return {
-					type: "web",
-					url: `https://crates.io/crates/${name}`
-				};
-				case "chrome": return {
-					type: "web",
-					url: `https://chromewebstore.google.com/detail/${name}`
-				};
-				case "clojars": return {
-					type: "web",
-					url: `https://clojars.org/${namespace ? `${namespace}/` : ""}${name}`
-				};
-				case "cocoapods": return {
-					type: "web",
-					url: `https://cocoapods.org/pods/${name}`
-				};
-				case "composer": return {
-					type: "web",
-					url: `https://packagist.org/packages/${namespace ? `${namespace}/` : ""}${name}`
-				};
-				case "conan": return {
-					type: "web",
-					url: `https://conan.io/center/recipes/${name}`
-				};
-				case "conda": return {
-					type: "web",
-					url: `https://anaconda.org/${purl["qualifiers"]?.["channel"] ?? "conda-forge"}/${name}`
-				};
-				case "cpan": return {
-					type: "web",
-					url: namespace && version ? `https://metacpan.org/release/${namespace}/${name}-${version}` : `https://metacpan.org/dist/${name}`
-				};
-				case "deno": return {
-					type: "web",
-					url: version ? `https://deno.land/x/${name}@${version}` : `https://deno.land/x/${name}`
-				};
-				case "docker": {
-					const versionSuffix = version ? `?tab=tags&name=${version}` : "";
-					if (!namespace || namespace === "library") return {
-						type: "web",
-						url: `https://hub.docker.com/_/${name}${versionSuffix}`
-					};
-					return {
-						type: "web",
-						url: `https://hub.docker.com/r/${namespace}/${name}${versionSuffix}`
-					};
-				}
-				case "elm":
-					if (!namespace) return;
-					return {
-						type: "web",
-						url: version ? `https://package.elm-lang.org/packages/${namespace}/${name}/${version}` : `https://package.elm-lang.org/packages/${namespace}/${name}/latest`
-					};
-				case "gem": return {
-					type: "web",
-					url: `https://rubygems.org/gems/${name}`
-				};
-				case "github":
-					if (!namespace) return;
-					return {
-						type: "git",
-						url: version ? `https://github.com/${namespace}/${name}/tree/${version}` : `https://github.com/${namespace}/${name}`
-					};
-				case "gitlab":
-					if (!namespace) return;
-					return {
-						type: "git",
-						url: `https://gitlab.com/${namespace}/${name}`
-					};
-				case "golang":
-					if (!namespace) return;
-					return {
-						type: "web",
-						url: version ? `https://pkg.go.dev/${namespace}/${name}@${version}` : `https://pkg.go.dev/${namespace}/${name}`
-					};
-				case "hackage": return {
-					type: "web",
-					url: version ? `https://hackage.haskell.org/package/${name}-${version}` : `https://hackage.haskell.org/package/${name}`
-				};
-				case "hex": return {
-					type: "web",
-					url: `https://hex.pm/packages/${name}`
-				};
-				case "homebrew": return {
-					type: "web",
-					url: `https://formulae.brew.sh/formula/${name}`
-				};
-				case "huggingface": return {
-					type: "web",
-					url: `https://huggingface.co/${namespace ? `${namespace}/` : ""}${name}`
-				};
-				case "luarocks": return {
-					type: "web",
-					url: `https://luarocks.org/modules/${namespace ? `${namespace}/` : ""}${name}`
-				};
-				case "maven":
-					if (!namespace) return;
-					return {
-						type: "web",
-						url: version ? `https://search.maven.org/artifact/${namespace}/${name}/${version}/jar` : `https://search.maven.org/artifact/${namespace}/${name}`
-					};
-				case "npm": return {
-					type: "web",
-					url: version ? `https://www.npmjs.com/package/${namespace ? `${namespace}/` : ""}${name}/v/${version}` : `https://www.npmjs.com/package/${namespace ? `${namespace}/` : ""}${name}`
-				};
-				case "nuget": return {
-					type: "web",
-					url: `https://nuget.org/packages/${name}/`
-				};
-				case "pub": return {
-					type: "web",
-					url: `https://pub.dev/packages/${name}`
-				};
-				case "pypi": return {
-					type: "web",
-					url: `https://pypi.org/project/${name}/`
-				};
-				case "swift":
-					if (!namespace) return;
-					return {
-						type: "git",
-						url: `https://github.com/${namespace}/${name}`
-					};
-				case "vscode": return {
-					type: "web",
-					url: `https://marketplace.visualstudio.com/items?itemName=${namespace ? `${namespace}.` : ""}${name}`
-				};
-				default: return;
-			}
+			const factory = REPOSITORY_URL_FACTORIES.get(type);
+			const url = factory?.getUrl({
+				name,
+				namespace,
+				version,
+				purl
+			});
+			if (url === void 0) return;
+			return {
+				type: factory.type,
+				url
+			};
 		}
 	};
-	var import_buffer = require_buffer$1();
+	var import_buffer = require_buffer();
 	/**
 	* @file URL decoding functionality for PURL components. Provides proper error
 	*   handling for invalid encoded strings.
@@ -8366,6 +8604,54 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*/
 	const OTHER_SCHEME_PATTERN = /^[a-zA-Z][a-zA-Z0-9+.-]{0,255}:\/\//;
 	const PURL_LIKE_PATTERN = /^[a-zA-Z0-9+.-]{1,256}\//;
+	function findPurlVersionIndex(pathname, rawType, firstSlashIndex) {
+		/* v8 ignore start -- npm vs non-npm path logic both tested but V8 sees extra branches. */
+		let atSignIndex = rawType === "npm" ? (0, import_string.StringPrototypeIndexOf)(pathname, "@", firstSlashIndex + 2) : (0, import_string.StringPrototypeLastIndexOf)(pathname, "@");
+		/* v8 ignore stop */
+		if (atSignIndex !== -1 && atSignIndex < (0, import_string.StringPrototypeLastIndexOf)(pathname, "/")) atSignIndex = -1;
+		return atSignIndex;
+	}
+	function parsePurlQualifiers(url) {
+		let rawQualifiers;
+		if (url.searchParams.size !== 0) {
+			const search = (0, import_string.StringPrototypeSlice)(url.search, 1);
+			const searchParams = new import_url.URLSearchParamsCtor();
+			const entries = (0, import_string.StringPrototypeSplit)(search, "&");
+			for (let i = 0, { length } = entries; i < length; i += 1) {
+				const entry = entries[i];
+				const eqIndex = (0, import_string.StringPrototypeIndexOf)(entry, "=");
+				const key = eqIndex === -1 ? entry : (0, import_string.StringPrototypeSlice)(entry, 0, eqIndex);
+				if (key.length === 0) throw new PurlError("qualifier key must not be empty");
+				const value = decodePurlComponent("qualifiers", eqIndex === -1 ? "" : (0, import_string.StringPrototypeSlice)(entry, eqIndex + 1));
+				/* v8 ignore next -- URLSearchParams.append has internal V8 branches we can't control. */ searchParams.append(key, value);
+			}
+			rawQualifiers = searchParams;
+		}
+		return rawQualifiers;
+	}
+	function parsePurlUrl(purlStr) {
+		const colonIndex = (0, import_string.StringPrototypeIndexOf)(purlStr, ":");
+		let url;
+		let hasAuth = false;
+		if (colonIndex !== -1) try {
+			const beforeColon = (0, import_string.StringPrototypeSlice)(purlStr, 0, colonIndex);
+			const afterColon = (0, import_string.StringPrototypeSlice)(purlStr, colonIndex + 1);
+			const trimmedAfterColon = trimLeadingSlashes(afterColon);
+			url = new import_url.URLCtor(`${beforeColon}:${trimmedAfterColon}`);
+			/* v8 ignore start - V8 coverage sees multiple branch paths that can't all be tested. */
+			if (afterColon.length !== trimmedAfterColon.length) {
+				const authorityStart = (0, import_string.StringPrototypeIndexOf)(afterColon, "//") + 2;
+				const authorityEnd = (0, import_string.StringPrototypeIndexOf)(afterColon, "/", authorityStart);
+				const authority = authorityEnd === -1 ? (0, import_string.StringPrototypeSlice)(afterColon, authorityStart) : (0, import_string.StringPrototypeSlice)(afterColon, authorityStart, authorityEnd);
+				hasAuth = (0, import_string.StringPrototypeIncludes)(authority, "@");
+			}
+		} catch (e) {
+			throw new PurlError("failed to parse as URL", { cause: e });
+		}
+		/* v8 ignore next -- Tested: colonIndex === -1 (url undefined) case, but V8 can't see both branches. */ if (url?.protocol !== "pkg:") throw new PurlError("missing required \"pkg\" scheme component");
+		if (hasAuth) throw new PurlError("cannot contain a \"user:pass@host:port\"");
+		return url;
+	}
 	/**
 	* Parse a purl string into its components without constructing a `PackageURL`.
 	*/
@@ -8386,28 +8672,10 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			const looksLikePurl = (0, import_regexp.RegExpPrototypeTest)(PURL_LIKE_PATTERN, purlStr);
 			if (!hasOtherScheme && looksLikePurl) return parseString(`pkg:${purlStr}`);
 		}
-		const colonIndex = (0, import_string.StringPrototypeIndexOf)(purlStr, ":");
-		let url;
-		let hasAuth = false;
-		if (colonIndex !== -1) try {
-			const beforeColon = (0, import_string.StringPrototypeSlice)(purlStr, 0, colonIndex);
-			const afterColon = (0, import_string.StringPrototypeSlice)(purlStr, colonIndex + 1);
-			const trimmedAfterColon = trimLeadingSlashes(afterColon);
-			url = new import_url.URLCtor(`${beforeColon}:${trimmedAfterColon}`);
-			/* v8 ignore start - V8 coverage sees multiple branch paths that can't all be tested. */
-			if (afterColon.length !== trimmedAfterColon.length) {
-				const authorityStart = (0, import_string.StringPrototypeIndexOf)(afterColon, "//") + 2;
-				const authorityEnd = (0, import_string.StringPrototypeIndexOf)(afterColon, "/", authorityStart);
-				hasAuth = (0, import_string.StringPrototypeIncludes)(authorityEnd === -1 ? (0, import_string.StringPrototypeSlice)(afterColon, authorityStart) : (0, import_string.StringPrototypeSlice)(afterColon, authorityStart, authorityEnd), "@");
-			}
-		} catch (e) {
-			throw new PurlError("failed to parse as URL", { cause: e });
-		}
-		/* v8 ignore next -- Tested: colonIndex === -1 (url undefined) case, but V8 can't see both branches. */ if (url?.protocol !== "pkg:") throw new PurlError("missing required \"pkg\" scheme component");
-		if (hasAuth) throw new PurlError("cannot contain a \"user:pass@host:port\"");
+		const url = parsePurlUrl(purlStr);
 		const { pathname } = url;
 		const firstSlashIndex = (0, import_string.StringPrototypeIndexOf)(pathname, "/");
-		const rawType = decodePurlComponent("type", firstSlashIndex === -1 ? pathname : (0, import_string.StringPrototypeSlice)(pathname, 0, firstSlashIndex));
+		const rawType = firstSlashIndex === -1 ? pathname : (0, import_string.StringPrototypeSlice)(pathname, 0, firstSlashIndex);
 		if (firstSlashIndex < 1) return [
 			rawType,
 			void 0,
@@ -8417,10 +8685,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			void 0
 		];
 		let rawVersion;
-		/* v8 ignore start -- npm vs non-npm path logic both tested but V8 sees extra branches. */
-		let atSignIndex = rawType === "npm" ? (0, import_string.StringPrototypeIndexOf)(pathname, "@", firstSlashIndex + 2) : (0, import_string.StringPrototypeLastIndexOf)(pathname, "@");
-		/* v8 ignore stop */
-		if (atSignIndex !== -1 && atSignIndex < (0, import_string.StringPrototypeLastIndexOf)(pathname, "/")) atSignIndex = -1;
+		const atSignIndex = findPurlVersionIndex(pathname, rawType, firstSlashIndex);
 		const beforeVersion = (0, import_string.StringPrototypeSlice)(pathname, rawType.length + 1, atSignIndex === -1 ? pathname.length : atSignIndex);
 		if (atSignIndex !== -1) rawVersion = decodePurlComponent("version", (0, import_string.StringPrototypeSlice)(pathname, atSignIndex + 1));
 		let rawNamespace;
@@ -8431,21 +8696,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			rawName = decodePurlComponent("name", (0, import_string.StringPrototypeSlice)(beforeVersion, lastSlashIndex + 1));
 			rawNamespace = decodePurlComponent("namespace", (0, import_string.StringPrototypeSlice)(beforeVersion, 0, lastSlashIndex));
 		}
-		let rawQualifiers;
-		if (url.searchParams.size !== 0) {
-			const search = (0, import_string.StringPrototypeSlice)(url.search, 1);
-			const searchParams = new import_url.URLSearchParamsCtor();
-			const entries = (0, import_string.StringPrototypeSplit)(search, "&");
-			for (let i = 0, { length } = entries; i < length; i += 1) {
-				const entry = entries[i];
-				const eqIndex = (0, import_string.StringPrototypeIndexOf)(entry, "=");
-				const key = eqIndex === -1 ? entry : (0, import_string.StringPrototypeSlice)(entry, 0, eqIndex);
-				if (key.length === 0) throw new PurlError("qualifier key must not be empty");
-				const value = decodePurlComponent("qualifiers", eqIndex === -1 ? "" : (0, import_string.StringPrototypeSlice)(entry, eqIndex + 1));
-				/* v8 ignore next -- URLSearchParams.append has internal V8 branches we can't control. */ searchParams.append(key, value);
-			}
-			rawQualifiers = searchParams;
-		}
+		const rawQualifiers = parsePurlQualifiers(url);
 		let rawSubpath;
 		const { hash } = url;
 		if (hash.length !== 0) rawSubpath = decodePurlComponent("subpath", (0, import_string.StringPrototypeSlice)(hash, 1));
@@ -8515,7 +8766,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		} catch (e) {
 			throw new import_error.SyntaxErrorCtor("Failed to parse PackageURL from JSON", { cause: e });
 		}
-		if (!parsed || typeof parsed !== "object" || (0, import_array.ArrayIsArray)(parsed)) throw new import_error.ErrorCtor("JSON must parse to an object.");
+		if (!parsed || typeof parsed !== "object" || (0, import_array$1.ArrayIsArray)(parsed)) throw new import_error.ErrorCtor("JSON must parse to an object.");
 		const parsedRecord = parsed;
 		return fromObject({
 			__proto__: null,
@@ -8641,8 +8892,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		type;
 		version;
 		constructor(rawType, rawNamespace, rawName, rawVersion, rawQualifiers, rawSubpath) {
-			const type = isNonEmptyString(rawType) ? normalizeType(rawType) : rawType;
-			validateType(type, THROWS_OPTIONS);
+			const trimmedType = typeof rawType === "string" ? (0, import_string.StringPrototypeTrim)(rawType) : rawType;
+			validateType(trimmedType, THROWS_OPTIONS);
+			const type = normalizeType(trimmedType);
 			const namespace = isNonEmptyString(rawNamespace) ? normalizeNamespace(rawNamespace) : rawNamespace;
 			validateNamespace(namespace, THROWS_OPTIONS);
 			const name = isNonEmptyString(rawName) ? normalizeName(rawName) : rawName;
@@ -8659,11 +8911,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (version !== void 0) this.version = version;
 			this.qualifiers = qualifiers ?? void 0;
 			if (subpath !== void 0) this.subpath = subpath;
-			const typeHelpers = PurlType[type];
-			const normalize = typeHelpers?.["normalize"] ?? PurlTypNormalizer;
-			const validate = typeHelpers?.["validate"] ?? PurlTypeValidator;
-			normalize(this);
-			validate(this, THROWS_OPTIONS);
+			normalizePurlByType(this, type);
 		}
 		/**
 		* Convert `PackageURL` to object for `JSON.stringify` compatibility.
@@ -8859,6 +9107,13 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	registerPackageURL(PackageURL);
 	registerPackageURLForUrlConverter(PackageURL);
 	registerPackageURLStatics(PackageURL);
+	function normalizePurlByType(purl, type) {
+		const typeHelpers = PurlType[type];
+		const normalize = typeHelpers?.["normalize"] ?? PurlTypNormalizer;
+		const validate = typeHelpers?.["validate"] ?? PurlTypeValidator;
+		normalize(purl);
+		validate(purl, THROWS_OPTIONS);
+	}
 	/**
 	* @file Static factory methods for `PurlBuilder` — one method per known
 	*   package type. Kept separate from the instance API to stay under the
@@ -9208,9 +9463,10 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		* Set the package namespace for the `PackageURL`.
 		*
 		* The namespace represents different concepts depending on the package type:
+		*
 		* - `npm`: organization or scope (e.g., `'@angular'` for `'@angular/core'`) -
-		* `maven`: `groupId` (e.g., `'org.apache.commons'`) - `pypi`: typically
-		* unused.
+		*   `maven`: `groupId` (e.g., `'org.apache.commons'`) - `pypi`: typically
+		*   unused.
 		*/
 		namespace(namespace) {
 			this._namespace = namespace;
@@ -9284,7 +9540,7 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (purl.version !== void 0) builder._version = purl.version;
 			if (purl.qualifiers !== void 0) {
 				const qualifiersObj = purl.qualifiers;
-				builder._qualifiers = (0, import_object.ObjectFromEntries)((0, import_array.ArrayPrototypeMap)((0, import_object.ObjectEntries)(qualifiersObj), ([key, value]) => [key, String(value)]));
+				builder._qualifiers = (0, import_object.ObjectFromEntries)((0, import_array$1.ArrayPrototypeMap)((0, import_object.ObjectEntries)(qualifiersObj), ([key, value]) => [key, String(value)]));
 			}
 			if (purl.subpath !== void 0) builder._subpath = purl.subpath;
 			return builder;
@@ -9316,6 +9572,95 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		static rpm = rpm;
 		static swift = swift;
 	};
+	/**
+	* @file `gitDepToPurl(dep)` — convert a git dependency, in any npm-ecosystem
+	*   spelling, into a PackageURL. Hosted remotes map to their own purl type;
+	*   anything else becomes `pkg:generic` carrying a `vcs_url` qualifier.
+	*/
+	const HOST_RULES = [
+		{
+			type: "github",
+			hosts: ["github.com"],
+			shorthand: "github:"
+		},
+		{
+			type: "gitlab",
+			hosts: ["gitlab.com"],
+			shorthand: "gitlab:"
+		},
+		{
+			type: "bitbucket",
+			hosts: ["bitbucket.org"],
+			shorthand: "bitbucket:"
+		}
+	];
+	/**
+	* Returns undefined when no owner/repo can be recovered, so a malformed remote
+	* yields nothing rather than a purl that points somewhere wrong.
+	*/
+	function gitDepToPurl(dep) {
+		const raw = dep.url.trim();
+		if (!raw) return;
+		const version = dep.commit || void 0;
+		const shorthandRule = ruleForShorthand(raw);
+		if (shorthandRule) {
+			const path = raw.slice(shorthandRule.shorthand.length);
+			const slash = path.indexOf("/");
+			if (slash <= 0 || slash === path.length - 1) return;
+			return new PackageURL(shorthandRule.type, path.slice(0, slash), trimRepo(path.slice(slash + 1)), version, void 0, void 0);
+		}
+		const url = stripGitProtocol(raw);
+		const parts = ownerRepoFromGitUrl(url);
+		if (!parts) return;
+		const hostRule = ruleForHost(hostOf(url));
+		if (hostRule) return new PackageURL(hostRule.type, parts.owner, parts.repo, version, void 0, void 0);
+		return new PackageURL("generic", void 0, parts.repo, version, { [PurlQualifierNames.VcsUrl]: raw }, void 0);
+	}
+	function hostOf(url) {
+		try {
+			return new URL(url).hostname.toLowerCase();
+		} catch {
+			const at = url.indexOf("@");
+			const colon = url.indexOf(":", at + 1);
+			return at >= 0 && colon > at ? url.slice(at + 1, colon).toLowerCase() : "";
+		}
+	}
+	/**
+	* Owner and repo from a remote URL, covering the `https://host/o/r`, scp-like
+	* `git@host:o/r`, and `ssh://git@host/o/r` shapes.
+	*/
+	function ownerRepoFromGitUrl(url) {
+		const match = /[:/]([^/:]+)\/([^/]+?)(?:\.git)?\/?$/.exec(url.trim());
+		if (!match) return;
+		return {
+			owner: match[1],
+			repo: trimRepo(match[2])
+		};
+	}
+	function ruleForHost(host) {
+		for (let i = 0, { length } = HOST_RULES; i < length; i += 1) {
+			const rule = HOST_RULES[i];
+			if (rule.hosts.includes(host)) return rule;
+		}
+	}
+	function ruleForShorthand(url) {
+		for (let i = 0, { length } = HOST_RULES; i < length; i += 1) {
+			const rule = HOST_RULES[i];
+			if (url.startsWith(rule.shorthand)) return rule;
+		}
+	}
+	/**
+	* Strip the git-specific protocol prefixes purl has no place for.
+	*/
+	function stripGitProtocol(url) {
+		if (url.startsWith("git+")) return url.slice(4);
+		if (url.startsWith("git://")) return `https://${url.slice(6)}`;
+		return url;
+	}
+	function trimRepo(repo) {
+		const noSlash = repo.endsWith("/") ? repo.slice(0, -1) : repo;
+		return noSlash.endsWith(".git") ? noSlash.slice(0, -4) : noSlash;
+	}
 	/**
 	* @file Split a raw ecosystem package name into its PURL `namespace` and `name`
 	*   components per the package-url type rules
@@ -9459,6 +9804,20 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	]);
 	const DIGITS_ONLY = /^\d+$/;
 	const regexSemverNumberedGroups = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
+	function comparePrereleaseIdentifiers(ai, bi) {
+		const aNum = (0, import_regexp.RegExpPrototypeTest)(DIGITS_ONLY, ai);
+		const bNum = (0, import_regexp.RegExpPrototypeTest)(DIGITS_ONLY, bi);
+		if (aNum && bNum) {
+			const diff = Number(ai) - Number(bi);
+			if (diff !== 0) return diff < 0 ? -1 : 1;
+		} else if (aNum) return -1;
+		else if (bNum) return 1;
+		else {
+			if (ai < bi) return -1;
+			if (ai > bi) return 1;
+		}
+		return 0;
+	}
 	/**
 	* Compare two prerelease identifier arrays per semver spec. Returns `-1`, `0`,
 	* or `1`.
@@ -9472,17 +9831,8 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			const ai = a[i];
 			const bi = b[i];
 			if (ai === bi) continue;
-			const aNum = (0, import_regexp.RegExpPrototypeTest)(DIGITS_ONLY, ai);
-			const bNum = (0, import_regexp.RegExpPrototypeTest)(DIGITS_ONLY, bi);
-			if (aNum && bNum) {
-				const diff = Number(ai) - Number(bi);
-				if (diff !== 0) return diff < 0 ? -1 : 1;
-			} else if (aNum) return -1;
-			else if (bNum) return 1;
-			else {
-				if (ai < bi) return -1;
-				if (ai > bi) return 1;
-			}
+			const comparison = comparePrereleaseIdentifiers(ai, bi);
+			if (comparison !== 0) return comparison;
 		}
 		if (a.length !== b.length) return a.length < b.length ? -1 : 1;
 		return 0;
@@ -9570,21 +9920,101 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 		"swift"
 	]));
 	const WHITESPACE_PATTERN = /\s/;
+	const VERS_TYPE_PATTERN = /^[A-Za-z][A-Za-z0-9.-]*$/;
+	const VERS_RAW_VERSION_PATTERN = /^[\x21-\x7e]+$/;
+	const VERS_DECODED_VERSION_PATTERN = /^[\x20-\x7e]+$/;
+	const VERS_RESERVED_VERSION_PATTERN = /[!*<=>]/;
 	const RANGE_COMPARATORS = (0, import_object.ObjectFreeze)(new import_map_set.SetCtor([
 		"<",
 		"<=",
 		">",
 		">="
 	]));
-	const VERS_QUOTE_PATTERN = /[!*<=>|]/g;
+	const VERS_QUOTE_PATTERN = /[ !%*<=>|]/g;
 	const VERS_QUOTE_MAP = (0, import_object.ObjectFreeze)(new import_map_set.MapCtor([
+		[" ", "%20"],
 		["!", "%21"],
+		["%", "%25"],
 		["*", "%2A"],
 		["<", "%3C"],
 		["=", "%3D"],
 		[">", "%3E"],
 		["|", "%7C"]
 	]));
+	function containsVersRange(constraints, version) {
+		const ranges = getVersRangeConstraints(constraints);
+		if (ranges.length === 0) return false;
+		for (let i = 0, { length } = ranges; i < length; i += 1) {
+			const c = ranges[i];
+			const cmp = compareSemver(version, c.version);
+			if (c.comparator === ">" || c.comparator === ">=") {
+				if (c.comparator === ">=" ? cmp < 0 : cmp <= 0) {
+					const next = ranges[i + 1];
+					if (next && (next.comparator === "<" || next.comparator === "<=")) i += 1;
+					continue;
+				}
+				const next = ranges[i + 1];
+				if (matchesVersUpperBound(next, version)) return true;
+				i += 1;
+			} else {
+				const cmpVal = compareSemver(version, c.version);
+				if (c.comparator === "<" && cmpVal < 0) return true;
+				if (c.comparator === "<=" && cmpVal <= 0) return true;
+			}
+		}
+		return false;
+	}
+	function decodeVersVersion(version) {
+		if (!(0, import_regexp.RegExpPrototypeTest)(VERS_RAW_VERSION_PATTERN, version) || (0, import_regexp.RegExpPrototypeTest)(VERS_RESERVED_VERSION_PATTERN, version)) throw new PurlError("vers version must use printable ascii and percent-encode reserved characters");
+		let decoded = version;
+		if ((0, import_string.StringPrototypeIncludes)(version, "%")) try {
+			decoded = (0, import_globals.decodeURIComponent)(version);
+		} catch {
+			throw new PurlError("vers version has invalid percent-encoding");
+		}
+		if (!(0, import_regexp.RegExpPrototypeTest)(VERS_DECODED_VERSION_PATTERN, decoded)) throw new PurlError("vers version must contain printable ascii; only encoded space is permitted whitespace");
+		return decoded;
+	}
+	function getVersRangeConstraints(constraints) {
+		const ranges = [];
+		for (let i = 0, { length } = constraints; i < length; i += 1) {
+			const c = constraints[i];
+			if (c.comparator !== "!=" && c.comparator !== "=") (0, import_array$1.ArrayPrototypePush)(ranges, c);
+		}
+		return ranges;
+	}
+	function matchesVersUpperBound(next, version) {
+		if (!next) return true;
+		const cmpNext = compareSemver(version, next.version);
+		if (next.comparator === "<" && cmpNext < 0) return true;
+		if (next.comparator === "<=" && cmpNext <= 0) return true;
+		return false;
+	}
+	function matchVersEquality(constraints, version) {
+		for (let i = 0, { length } = constraints; i < length; i += 1) {
+			const c = constraints[i];
+			if (c.comparator === "!=" && compareSemver(version, c.version) === 0) return false;
+		}
+		for (let i = 0, { length } = constraints; i < length; i += 1) {
+			const c = constraints[i];
+			if (c.comparator === "=" && compareSemver(version, c.version) === 0) return true;
+		}
+	}
+	function parseVersConstraints(rawConstraints, constraints) {
+		for (let i = 0, { length } = rawConstraints; i < length; i += 1) {
+			const raw = rawConstraints[i];
+			if ((0, import_string.StringPrototypeStartsWith)(raw, "=")) throw new PurlError("vers equality must use a bare version without an explicit comparator");
+			const constraint = parseConstraint(raw);
+			if (constraint.comparator === "*") {
+				(0, import_array$1.ArrayPrototypePush)(constraints, constraint);
+				continue;
+			}
+			(0, import_array$1.ArrayPrototypePush)(constraints, (0, import_object.ObjectFreeze)({
+				...constraint,
+				version: decodeVersVersion(constraint.version)
+			}));
+		}
+	}
 	/**
 	* URL-quote the separator/comparator characters of a version for canonical
 	* VERS serialization.
@@ -9592,20 +10022,6 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	function quoteVersVersion(version) {
 		return (0, import_string.StringPrototypeReplace)(version, VERS_QUOTE_PATTERN, (ch) => VERS_QUOTE_MAP.get(ch));
 	}
-	/**
-	* Enforce the VERS canonical-form rules (spec: "Normalized, canonical
-	* representation and validation") — a VERS string must arrive already
-	* canonical; tools error instead of normalizing:
-	*
-	* 1. Versions are unique across all constraints, regardless of comparator.
-	* 2. Constraints are sorted by version (verifiable only for schemes with a
-	*    comparator — the semver schemes here).
-	* 3. Ignoring `!=` constraints, an `=` constraint may be followed only by `=`,
-	*    `>`, or `>=`.
-	* 4. Ignoring `=` and `!=` constraints, the remaining comparators alternate: a
-	*    lower bound (`>`/`>=`) is followed by an upper bound (`<`/`<=`) and vice
-	*    versa.
-	*/
 	function validateCanonicalConstraints(scheme, constraints) {
 		const seenVersions = new import_map_set.SetCtor();
 		for (let i = 0, { length } = constraints; i < length; i += 1) {
@@ -9620,6 +10036,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (prev.comparator === "*" || c.comparator === "*") continue;
 			if (compareSemver(c.version, prev.version) < 0) throw new PurlError(`vers constraints must be sorted by version: "${c.version}" follows "${prev.version}"`);
 		}
+		validateVersComparatorOrder(constraints);
+	}
+	function validateVersComparatorOrder(constraints) {
 		let prevComparator;
 		for (let i = 0, { length } = constraints; i < length; i += 1) {
 			const { comparator } = constraints[i];
@@ -9636,6 +10055,12 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 				if ((prevRange === ">" || prevRange === ">=") === isLower) throw new PurlError(`vers range comparators must alternate between lower and upper bounds: "${comparator}" follows "${prevRange}"`);
 			}
 			prevRange = comparator;
+		}
+	}
+	function validateVersSemverConstraints(scheme, constraints) {
+		if (SEMVER_SCHEMES.has(scheme)) for (let i = 0, { length } = constraints; i < length; i += 1) {
+			const c = constraints[i];
+			if (c.comparator !== "*" && !isSemverString(c.version)) throw new PurlError(`invalid semver version "${c.version}" in VERS constraint`);
 		}
 	}
 	/**
@@ -9664,27 +10089,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			this.constraints = (0, import_object.ObjectFreeze)(constraints);
 			(0, import_object.ObjectFreeze)(this);
 		}
-		/**
-		* Parse a VERS string.
-		*
-		* @param versStr - VERS string (e.g., `'vers:npm/>=1.0.0|<2.0.0'`)
-		*
-		* @returns `Vers` instance
-		*
-		* @throws {PurlError} If the string is not a valid VERS
-		*/
 		static parse(versStr) {
 			return Vers.fromString(versStr);
 		}
-		/**
-		* Parse a VERS string.
-		*
-		* @param versStr - VERS string (e.g., `'vers:npm/>=1.0.0|<2.0.0'`)
-		*
-		* @returns `Vers` instance
-		*
-		* @throws {PurlError} If the string is not a valid VERS
-		*/
 		static fromString(versStr) {
 			if (typeof versStr !== "string" || versStr.length === 0) throw new PurlError("vers string is required");
 			if (!(0, import_string.StringPrototypeStartsWith)(versStr, "vers:")) throw new PurlError("vers string must start with \"vers:\" scheme");
@@ -9692,31 +10099,20 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			const remainder = (0, import_string.StringPrototypeSlice)(versStr, 5);
 			const slashIndex = (0, import_string.StringPrototypeIndexOf)(remainder, "/");
 			if (slashIndex === -1 || slashIndex === 0) throw new PurlError("vers string must contain a version scheme before \"/\"");
-			const scheme = (0, import_string.StringPrototypeToLowerCase)((0, import_string.StringPrototypeSlice)(remainder, 0, slashIndex));
+			const rawScheme = (0, import_string.StringPrototypeSlice)(remainder, 0, slashIndex);
+			if (!(0, import_regexp.RegExpPrototypeTest)(VERS_TYPE_PATTERN, rawScheme)) throw new PurlError("vers type must start with an ascii letter and contain only letters, numbers, dots, or dashes");
+			const scheme = (0, import_string.StringPrototypeToLowerCase)(rawScheme);
 			const constraintsStr = (0, import_string.StringPrototypeSlice)(remainder, slashIndex + 1);
 			if (constraintsStr.length === 0) throw new PurlError("vers string must contain at least one constraint");
 			const rawConstraints = (0, import_string.StringPrototypeSplit)(constraintsStr, "|");
 			const MAX_CONSTRAINTS = 1e3;
 			if (rawConstraints.length > MAX_CONSTRAINTS) throw new PurlError(`vers exceeds maximum of ${MAX_CONSTRAINTS} constraints`);
 			const constraints = [];
-			for (let i = 0, { length } = rawConstraints; i < length; i += 1) {
-				const constraint = parseConstraint(rawConstraints[i]);
-				if (constraint.comparator !== "*" && (0, import_string.StringPrototypeIncludes)(constraint.version, "%")) {
-					(0, import_array.ArrayPrototypePush)(constraints, {
-						...constraint,
-						version: (0, import_globals.decodeURIComponent)(constraint.version)
-					});
-					continue;
-				}
-				(0, import_array.ArrayPrototypePush)(constraints, constraint);
-			}
+			parseVersConstraints(rawConstraints, constraints);
 			if (constraints.length > 1) {
 				for (let i = 0, { length } = constraints; i < length; i += 1) if (constraints[i].comparator === "*") throw new PurlError("wildcard \"*\" must be the only constraint");
 			}
-			if (SEMVER_SCHEMES.has(scheme)) for (let i = 0, { length } = constraints; i < length; i += 1) {
-				const c = constraints[i];
-				if (c.comparator !== "*" && !isSemverString(c.version)) throw new PurlError(`invalid semver version "${c.version}" in VERS constraint`);
-			}
+			validateVersSemverConstraints(scheme, constraints);
 			validateCanonicalConstraints(scheme, constraints);
 			return new Vers(scheme, constraints);
 		}
@@ -9735,54 +10131,9 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			if (!SEMVER_SCHEMES.has(this.scheme)) throw new PurlError(`unsupported VERS scheme "${this.scheme}" for containment check`);
 			const { constraints } = this;
 			if (constraints.length === 1 && constraints[0].comparator === "*") return true;
-			for (let i = 0, { length } = constraints; i < length; i += 1) {
-				const c = constraints[i];
-				if (c.comparator === "!=" && compareSemver(version, c.version) === 0) return false;
-			}
-			for (let i = 0, { length } = constraints; i < length; i += 1) {
-				const c = constraints[i];
-				if (c.comparator === "=" && compareSemver(version, c.version) === 0) return true;
-			}
-			const ranges = [];
-			for (let i = 0, { length } = constraints; i < length; i += 1) {
-				const c = constraints[i];
-				if (c.comparator !== "!=" && c.comparator !== "=") (0, import_array.ArrayPrototypePush)(ranges, c);
-			}
-			if (ranges.length === 0) return false;
-			for (let i = 0, { length } = ranges; i < length; i += 1) {
-				const c = ranges[i];
-				const cmp = compareSemver(version, c.version);
-				if (c.comparator === ">=") {
-					if (cmp < 0) {
-						const next = ranges[i + 1];
-						if (next && (next.comparator === "<" || next.comparator === "<=")) i += 1;
-						continue;
-					}
-					const next = ranges[i + 1];
-					if (!next) return true;
-					const cmpNext = compareSemver(version, next.version);
-					if (next.comparator === "<" && cmpNext < 0) return true;
-					if (next.comparator === "<=" && cmpNext <= 0) return true;
-					i += 1;
-				} else if (c.comparator === ">") {
-					if (cmp <= 0) {
-						const next = ranges[i + 1];
-						if (next && (next.comparator === "<" || next.comparator === "<=")) i += 1;
-						continue;
-					}
-					const next = ranges[i + 1];
-					if (!next) return true;
-					const cmpNext = compareSemver(version, next.version);
-					if (next.comparator === "<" && cmpNext < 0) return true;
-					if (next.comparator === "<=" && cmpNext <= 0) return true;
-					i += 1;
-				} else {
-					const cmpVal = compareSemver(version, c.version);
-					if (c.comparator === "<" && cmpVal < 0) return true;
-					if (c.comparator === "<=" && cmpVal <= 0) return true;
-				}
-			}
-			return false;
+			const equalityMatch = matchVersEquality(constraints, version);
+			if (equalityMatch !== void 0) return equalityMatch;
+			return containsVersRange(constraints, version);
 		}
 		/**
 		* Serialize to canonical VERS string.
@@ -9791,11 +10142,11 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 			const parts = [];
 			for (let i = 0, { length } = this.constraints; i < length; i += 1) {
 				const c = this.constraints[i];
-				if (c.comparator === "*") (0, import_array.ArrayPrototypePush)(parts, "*");
-				else if (c.comparator === "=") (0, import_array.ArrayPrototypePush)(parts, quoteVersVersion(c.version));
-				else (0, import_array.ArrayPrototypePush)(parts, `${c.comparator}${quoteVersVersion(c.version)}`);
+				if (c.comparator === "*") (0, import_array$1.ArrayPrototypePush)(parts, "*");
+				else if (c.comparator === "=") (0, import_array$1.ArrayPrototypePush)(parts, quoteVersVersion(c.version));
+				else (0, import_array$1.ArrayPrototypePush)(parts, `${c.comparator}${quoteVersVersion(c.version)}`);
 			}
-			return `vers:${this.scheme}/${(0, import_array.ArrayPrototypeJoin)(parts, "|")}`;
+			return `vers:${this.scheme}/${(0, import_array$1.ArrayPrototypeJoin)(parts, "|")}`;
 		}
 	};
 	/*!
@@ -9846,9 +10197,11 @@ var require_dist = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.err = err;
 	exports.findInjectionCharCode = findInjectionCharCode;
 	exports.formatInjectionChar = formatInjectionChar;
+	exports.gitDepToPurl = gitDepToPurl;
 	exports.isResolvableVersion = isResolvableVersion;
 	exports.matchesPurl = matchesPurl;
 	exports.ok = ok;
+	exports.ownerRepoFromGitUrl = ownerRepoFromGitUrl;
 	exports.parseNpmSpecifier = parseNpmSpecifier;
 	exports.splitPurlPackageName = splitPurlPackageName;
 	exports.stringify = stringify;
@@ -10038,7 +10391,7 @@ function findInPath(tool) {
 	});
 }
 
-var require_runtime = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_runtime$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	/**
 	* @file Runtime environment detection constants. All checks use only
@@ -10067,9 +10420,9 @@ var require_runtime = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.IS_WORKER = IS_WORKER;
 }));
 
-var require_os = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_os = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const nodeOs = require_runtime().IS_NODE ? /*@__PURE__*/ __require("os") : void 0;
+	const nodeOs = require_runtime$1().IS_NODE ? /*@__PURE__*/ __require("os") : void 0;
 	function getNodeOs() {
 		return nodeOs;
 	}
@@ -10084,9 +10437,9 @@ var require_os = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.getNodeOs = getNodeOs;
 }));
 
-var require_fs = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_fs = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const nodeFs = require_runtime().IS_NODE ? /*@__PURE__*/ __require("fs") : void 0;
+	const nodeFs = require_runtime$1().IS_NODE ? /*@__PURE__*/ __require("fs") : void 0;
 	function getNodeFs() {
 		return nodeFs;
 	}
@@ -10107,7 +10460,7 @@ var require_fs = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.getNodeFs = getNodeFs;
 }));
 
-var require_platform = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_platform = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	const require_node_os = require_os();
 	const require_node_fs = require_fs();
@@ -10232,9 +10585,9 @@ var require_platform = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.isWin32 = isWin32;
 }));
 
-var require_module = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_module$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const require_constants_runtime = require_runtime();
+	const require_constants_runtime = require_runtime$1();
 	let module$1 = __require("module");
 	/**
 	* @file Accessors for `node:module` that work across runtimes. Ambient
@@ -10345,9 +10698,9 @@ var require_module = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.requireFrom = requireFrom;
 }));
 
-var require_detect = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_detect$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const require_node_module = require_module();
+	const require_node_module = require_module$1();
 	/**
 	* @file Smol detection + lazy-loader for `node:smol-util`. Two
 	*   responsibilities:
@@ -10418,7 +10771,7 @@ var require_detect = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.isSmol = isSmol;
 }));
 
-var require_uncurry = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_uncurry$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	/**
 	* @file `uncurryThis` and the cluster of helpers built atop it. Mirrors
@@ -10431,7 +10784,7 @@ var require_uncurry = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*   or `Reflect` here. tsgo has a bug that mis-transpiles destructured exports.
 	*   See: https://github.com/SocketDev/socket-packageurl-js/issues/3.
 	*/
-	const smolUtil = require_detect().getSmolUtil();
+	const smolUtil = require_detect$1().getSmolUtil();
 	const { apply, bind, call } = Function.prototype;
 	const uncurryThis = smolUtil?.uncurryThis ?? bind.bind(call);
 	const applyBind = smolUtil?.applyBind ?? bind.bind(apply);
@@ -10462,9 +10815,9 @@ var require_uncurry = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.weakRefSafe = weakRefSafe;
 }));
 
-var require_primordial = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_primordial$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const require_node_module = require_module();
+	const require_node_module = require_module$1();
 	/**
 	* @file Lazy-loader for socket-btm's `node:smol-primordial` binding.
 	*   `node:smol-primordial` provides V8 Fast API typed implementations of Math.*
@@ -10498,9 +10851,9 @@ var require_primordial = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.getSmolPrimordial = getSmolPrimordial;
 }));
 
-var require_string = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_string$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const require_primordials_uncurry = require_uncurry();
+	const require_primordials_uncurry = require_uncurry$1();
 	/**
 	* @file Safe references to `String` static methods and prototype methods.
 	*   `StringPrototypeCharCodeAt` prefers the smol Fast API binding for ASCII
@@ -10530,7 +10883,7 @@ var require_string = /* @__PURE__ */ __commonJSMin(((exports) => {
 	*   `src/socketsecurity/primordial/primordial_binding.cc:41-72` for the
 	*   canonical design statement.
 	*/
-	const smolPrimordial = require_primordial().getSmolPrimordial();
+	const smolPrimordial = require_primordial$1().getSmolPrimordial();
 	const StringCtor = String;
 	const StringFromCharCode = String.fromCharCode;
 	const StringFromCodePoint = String.fromCodePoint;
@@ -10617,9 +10970,9 @@ var require_string = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.smolStringCharCodeAt = smolStringCharCodeAt;
 }));
 
-var require_url = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_url$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const require_constants_runtime = require_runtime();
+	const require_constants_runtime = require_runtime$1();
 	let cachedUrl;
 	/**
 	* @unused No internal or Socket consumers; exercised only by its unit tests.
@@ -10631,9 +10984,9 @@ var require_url = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.getNodeUrl = getNodeUrl;
 }));
 
-var require_buffer = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_buffer$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const require_primordials_uncurry = require_uncurry();
+	const require_primordials_uncurry = require_uncurry$1();
 	/**
 	* @file Safe references to Node's `Buffer` global. `Buffer` is a Node-only
 	*   global; in browsers and in Deno without a compatibility shim the captured
@@ -10666,7 +11019,7 @@ var require_buffer = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.BufferPrototypeToString = BufferPrototypeToString;
 }));
 
-var require_encoding = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_encoding = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	/**
 	* @file Character encoding and character code constants. Exports the default
@@ -10691,12 +11044,12 @@ var require_encoding = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.UTF8 = UTF8;
 }));
 
-var require_shared = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_shared = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	const require_constants_platform = require_platform();
-	const require_primordials_string = require_string();
-	const require_node_url = require_url();
-	const require_primordials_buffer = require_buffer();
+	const require_primordials_string = require_string$1();
+	const require_node_url = require_url$1();
+	const require_primordials_buffer = require_buffer$1();
 	const require_constants_encoding = require_encoding();
 	/**
 	* @file Shared internals for the `paths/` module — the leaf-level primitives
@@ -10963,10 +11316,10 @@ var require_shared = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.slashRegExp = slashRegExp;
 }));
 
-var require_conversion = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_conversion = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	const require_constants_platform = require_platform();
-	const require_primordials_string = require_string();
+	const require_primordials_string = require_string$1();
 	const require_paths_shared = require_shared();
 	/**
 	* @file Path conversion utilities — MSYS↔native bridging and string-shape
@@ -11076,9 +11429,9 @@ var require_conversion = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.trimLeadingDotSlash = trimLeadingDotSlash;
 }));
 
-var require_regexp = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_regexp$1 = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
-	const require_primordials_uncurry = require_uncurry();
+	const require_primordials_uncurry = require_uncurry$1();
 	/**
 	* @file Safe references to `RegExp` and its prototype methods. `RegExp.escape`
 	*   is ES2025; the primordial is typed `Function | undefined` so older runtimes
@@ -11101,13 +11454,13 @@ var require_regexp = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.RegExpPrototypeTest = RegExpPrototypeTest;
 }));
 
-var require_predicates = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_predicates = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	const require_constants_platform = require_platform();
-	const require_primordials_string = require_string();
+	const require_primordials_string = require_string$1();
 	require_encoding();
 	const require_paths_shared = require_shared();
-	const require_primordials_regexp = require_regexp();
+	const require_primordials_regexp = require_regexp$1();
 	/**
 	* @file Path predicates — `is*` checks for path shape and kind. Split out of
 	*   `paths/normalize.ts` for file-size hygiene. Pure boolean predicates over
@@ -11344,7 +11697,7 @@ var require_predicates = /* @__PURE__ */ __commonJSMin(((exports) => {
 	function separatorWrappedSubstring(pathLike) {
 		if (!isSeparatorWrapped(pathLike)) return;
 		const filepath = require_paths_shared.pathLikeToString(pathLike);
-		return `/${require_primordials_string.StringPrototypeSlice(filepath, 1, -1).replaceAll("\\", "/")}/`;
+		return `/${require_paths_shared.normalizePath(require_primordials_string.StringPrototypeSlice(filepath, 1, -1))}/`;
 	}
 	exports.isAbsolute = isAbsolute;
 	exports.isNodeModules = isNodeModules;
@@ -11358,10 +11711,10 @@ var require_predicates = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.separatorWrappedSubstring = separatorWrappedSubstring;
 }));
 
-var require_resolve = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_resolve = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	const require_constants_platform = require_platform();
-	const require_primordials_string = require_string();
+	const require_primordials_string = require_string$1();
 	require_encoding();
 	const require_paths_shared = require_shared();
 	const require_paths_predicates = require_predicates();
@@ -11522,7 +11875,7 @@ var require_resolve = /* @__PURE__ */ __commonJSMin(((exports) => {
 	exports.resolve = resolve;
 }));
 
-var require_normalize = /* @__PURE__ */ __commonJSMin(((exports) => {
+var require_normalize = /* @__PURE__ */ __commonJSMin$1(((exports) => {
 	Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
 	const require_paths_shared = require_shared();
 	const require_paths_conversion = require_conversion();
@@ -11580,8 +11933,53 @@ function parseFirewallShimState(saved) {
 	} catch {
 		throw invalidFirewallShimState();
 	}
-	if (!state || typeof state !== "object" || typeof state.directory !== "string" || !path.isAbsolute(state.directory) || !Array.isArray(state.commands) || state.commands.length === 0 || !state.commands.every((command) => typeof command === "string" && /^[a-z][a-z0-9]*$/.test(command))) throw invalidFirewallShimState();
+	if (!state || typeof state !== "object" || typeof state.directory !== "string" || !path.isAbsolute(state.directory) || !Array.isArray(state.commands) || state.commands.length === 0 || !state.commands.every((command) => typeof command === "string" && /^[a-z][a-z0-9]*$/.test(command)) || state.completedCommands !== void 0 && (!Array.isArray(state.completedCommands) || !state.completedCommands.every((command) => typeof command === "string" && /^[a-z][a-z0-9]*$/.test(command)))) throw invalidFirewallShimState();
 	return state;
+}
+
+/**
+* @typedef {{
+*   command: string
+*   status: 'selected' | 'missing' | 'shadowed' | 'unavailable'
+* }} FirewallShimDiagnostic
+*/
+/**
+* Report which saved firewall shims resolve first in the current job PATH.
+*
+* @returns {Promise<FirewallShimDiagnostic[]>}
+*/
+async function diagnoseFirewallShims() {
+	const saved = getState(FIREWALL_SHIM_STATE_KEY);
+	if (!saved) return [];
+	const state = parseFirewallShimState(saved);
+	const expectedDirectory = firewallCommandPath(state.directory);
+	const diagnostics = [];
+	const commands = state.completedCommands ?? state.commands;
+	for (const command of commands) {
+		let executable;
+		try {
+			executable = await which(command, false);
+		} catch {
+			diagnostics.push({
+				command,
+				status: "unavailable"
+			});
+			continue;
+		}
+		if (!executable) {
+			diagnostics.push({
+				command,
+				status: "missing"
+			});
+			continue;
+		}
+		const actualDirectory = firewallCommandPath(path.dirname(executable));
+		diagnostics.push({
+			command,
+			status: actualDirectory === expectedDirectory ? "selected" : "shadowed"
+		});
+	}
+	return diagnostics;
 }
 
 async function writeFirewallSummary() {
@@ -11669,6 +12067,11 @@ async function main() {
 	if (getInput("mode", { required: true }).toLowerCase() === "patch") {
 		info("patch mode: no post-run actions required");
 		return;
+	}
+	const affected = (await diagnoseFirewallShims()).filter((diagnostic) => ["missing", "unavailable"].includes(diagnostic.status));
+	if (affected.length > 0) {
+		const commands = affected.map(({ command, status }) => status === "unavailable" ? `${command} (could not be checked)` : `${command} (${status})`).join(", ");
+		warning(`Socket Firewall could not verify shims for: ${commands}. This check observes the final PATH and cannot confirm whether earlier commands were intercepted. Run runtime and package-manager setup before Socket, or run Socket again after those setup steps.`);
 	}
 	await assertFirewallShimPrecedence();
 	await writeFirewallSummary();
