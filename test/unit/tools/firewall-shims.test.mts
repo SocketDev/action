@@ -7,7 +7,7 @@ import { mkdtempSync } from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 
-import { safeDeleteSync } from '@socketsecurity/lib-stable/fs/safe'
+import { safeDeleteSync } from '@socketsecurity/lib/fs/safe'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {

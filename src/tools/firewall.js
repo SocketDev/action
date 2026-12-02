@@ -168,9 +168,8 @@ export async function downloadFirewall({ edition = 'free', ...inputs }) {
     process.arch,
   ]
 
-  // construct the download urls, tried in a random order per job: half the
-  // fleet's downloads keep the mirror's edge cache warm, which is what lets it
-  // keep serving during a GitHub release-asset incident.
+  // Randomize the download order so regular traffic keeps the mirror cache
+  // warm for GitHub release-asset outages.
   const origins = firewallDownloadUrls(
     edition,
     repo,
