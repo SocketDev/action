@@ -45,7 +45,7 @@
     "oxlint": "1.88.0",
     "rolldown": "1.2.14",
     "typescript": "7.1.0-dev.20261020.3",
-    "vitest": "5.0.3",
+    "vitest": "5.1.2",
     "yaml": "2.9.1"
   },
   "engines": {
