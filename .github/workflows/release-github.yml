@@ -18,6 +18,11 @@ on:
     tags:
       - 'v*'
 
+concurrency:
+  group: release-github
+  queue: max
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
